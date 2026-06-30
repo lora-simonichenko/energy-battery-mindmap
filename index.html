@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Battery — Team Mindmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --border: #2a2a32;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --c100: #00e5a0;
+    --c75: #7dd4fc;
+    --c50: #fbbf24;
+    --c25: #fb923c;
+    --c0: #f87171;
+    --center: #c084fc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  header {
+    padding: 2rem 3rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  header span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.8rem 3rem;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .mindmap-container {
+    width: 100%;
+    overflow: auto;
+    padding: 2rem;
+  }
+
+  svg {
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Node styles */
+  .node-center circle {
+    fill: #1e1020;
+    stroke: var(--center);
+    stroke-width: 2;
+  }
+
+  .node-center text {
+    fill: var(--center);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .battery-node rect {
+    rx: 10;
+    stroke-width: 1.5;
+  }
+
+  .battery-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    text-anchor: middle;
+  }
+
+  .battery-pct {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    text-anchor: middle;
+  }
+
+  .child-node rect {
+    fill: var(--surface);
+    stroke: var(--border);
+    stroke-width: 1;
+    rx: 6;
+  }
+
+  .child-text {
+    font-size: 9.5px;
+    fill: var(--text);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .child-label {
+    font-size: 8px;
+    fill: var(--muted);
+    text-anchor: middle;
+  }
+
+  .connector {
+    fill: none;
+    stroke-width: 1.5;
+    opacity: 0.35;
+  }
+
+  .connector-child {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 3,3;
+    opacity: 0.5;
+  }
+
+  .team-member-dot {
+    cursor: pointer;
+    transition: r 0.2s;
+  }
+
+  .tooltip {
+    position: fixed;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.78rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    max-width: 200px;
+    line-height: 1.5;
+    z-index: 100;
+  }
+
+  .tooltip.visible { opacity: 1; }
+  .tooltip strong { color: var(--center); font-family: 'Syne', sans-serif; }
+
+  .insight-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  .insight-card {
+    padding: 1.2rem 1.5rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .insight-card:last-child { border-right: none; }
+
+  .insight-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .insight-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .insight-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Energy Battery — Team Mindmap</h1>
+  <span>Week of Feb 24, 2026 · UX Team · 8 members</span>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c100)"></div> 100% Fully Charged</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c75)"></div> 75% Running Well</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c50)"></div> 50% Half Empty</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c25)"></div> 25% Running Low</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c0)"></div> 0% Drained</div>
+</div>
+
+<div class="mindmap-container">
+  <svg id="mindmap" width="1100" height="820" viewBox="0 0 1100 820"></svg>
+</div>
+
+<div class="insight-bar" id="insights"></div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const W = 1100, H = 820, CX = 550, CY = 410;
+
+// Simulated team data
+const teamData = [
+  { name: "Sara K.", role: "Lead Designer", battery: 75, blocker: "Waiting on product specs", focus: "Design system", action: "Clarify priorities with PM" },
+  { name: "Mia R.", role: "UX Researcher", battery: 100, blocker: null, focus: "User interviews", action: "Share findings in Friday sync" },
+  { name: "Jake T.", role: "UI Designer", battery: 25, blocker: "Too many review cycles", focus: "Mobile flows", action: "Reduce review loops — discuss process" },
+  { name: "Priya S.", role: "Product Designer", battery: 50, blocker: "Unclear success metrics", focus: "Onboarding redesign", action: "Align with analytics team" },
+  { name: "Leo N.", role: "Interaction Designer", battery: 75, blocker: null, focus: "Prototyping", action: "Explore motion library" },
+  { name: "Chen W.", role: "UX Writer", battery: 0, blocker: "Burnout — too many projects", focus: "Content audit", action: "Urgent: reduce workload, 1:1 today" },
+  { name: "Ava M.", role: "Design Ops", battery: 50, blocker: "Tool access issues", focus: "Process docs", action: "Escalate IT request" },
+  { name: "Tom B.", role: "Visual Designer", battery: 100, blocker: null, focus: "Brand refresh", action: "Potential mentor for team" },
+];
+
+const batteryLevels = [
+  { pct: 100, color: "#00e5a0", label: "Fully Charged", angle: -100 },
+  { pct: 75,  color: "#7dd4fc", label: "Running Well",  angle: -40  },
+  { pct: 50,  color: "#fbbf24", label: "Half Empty",    angle: 20   },
+  { pct: 25,  color: "#fb923c", label: "Running Low",   angle: 80   },
+  { pct: 0,   color: "#f87171", label: "Drained",       angle: 140  },
+];
+
+const svg = document.getElementById('mindmap');
+const tooltip = document.getElementById('tooltip');
+
+function toRad(deg) { return deg * Math.PI / 180; }
+
+function createEl(tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function addText(parent, x, y, text, cls, dy=0) {
+  const t = createEl('text', { x, y: y+dy, class: cls });
+  t.textContent = text;
+  parent.appendChild(t);
+}
+
+// Draw center node
+const centerGroup = createEl('g', { class: 'node-center' });
+centerGroup.appendChild(createEl('circle', { cx: CX, cy: CY, r: 52, class: '' }));
+// Glow
+const glow = createEl('circle', { cx: CX, cy: CY, r: 60, fill: 'none', stroke: '#c084fc', 'stroke-width': '1', opacity: '0.2' });
+centerGroup.appendChild(glow);
+addText(centerGroup, CX, CY-8, 'TEAM', 'node-center');
+addText(centerGroup, CX, CY+8, 'ENERGY', 'node-center');
+svg.appendChild(centerGroup);
+
+// For each battery level
+const levelRadius = 230;
+const memberRadius = 150;
+
+batteryLevels.forEach(level => {
+  const angleRad = toRad(level.angle);
+  const bx = CX + levelRadius * Math.cos(angleRad);
+  const by = CY + levelRadius * Math.sin(angleRad);
+
+  // Line center → battery node
+  const line = createEl('line', {
+    x1: CX + 52 * Math.cos(angleRad),
+    y1: CY + 52 * Math.sin(angleRad),
+    x2: bx - 44 * Math.cos(angleRad),
+    y2: by - 44 * Math.sin(angleRad),
+    class: 'connector',
+    stroke: level.color
+  });
+  svg.appendChild(line);
+
+  // Battery node
+  const bGroup = createEl('g', {});
+  const bRect = createEl('rect', {
+    x: bx - 44, y: by - 28, width: 88, height: 56,
+    fill: '#0d0d0f', stroke: level.color, 'stroke-width': '1.5', rx: '10'
+  });
+  bGroup.appendChild(bRect);
+
+  // Battery fill bar
+  const fillW = 72 * (level.pct / 100);
+  if (fillW > 0) {
+    const fill = createEl('rect', {
+      x: bx - 36, y: by + 8, width: fillW, height: 8,
+      fill: level.color, rx: '3', opacity: '0.3'
+    });
+    bGroup.appendChild(fill);
+  }
+  // Battery fill outline
+  bGroup.appendChild(createEl('rect', {
+    x: bx - 36, y: by + 8, width: 72, height: 8,
+    fill: 'none', stroke: level.color, 'stroke-width': '0.8', rx: '3', opacity: '0.4'
+  }));
+
+  const pctText = createEl('text', { x: bx, y: by - 6, class: 'battery-pct', fill: level.color });
+  pctText.textContent = level.pct + '%';
+  bGroup.appendChild(pctText);
+
+  const labelText = createEl('text', { x: bx, y: by + 24, class: 'battery-label', fill: level.color, opacity: '0.7', 'font-size': '8' });
+  labelText.textContent = level.label;
+  bGroup.appendChild(labelText);
+
+  svg.appendChild(bGroup);
+
+  // Members at this level
+  const members = teamData.filter(m => m.battery === level.pct);
+  const spread = 70;
+  const perpAngle = angleRad + Math.PI / 2;
+
+  members.forEach((member, i) => {
+    const offset = members.length === 1 ? 0 : (i - (members.length - 1) / 2) * spread;
+    const mx = bx + (memberRadius) * Math.cos(angleRad) + offset * Math.cos(perpAngle);
+    const my = by + (memberRadius) * Math.sin(angleRad) + offset * Math.sin(perpAngle);
+
+    // Line battery → member
+    svg.appendChild(createEl('line', {
+      x1: bx + 44 * Math.cos(angleRad) + offset * 0.3 * Math.cos(perpAngle),
+      y1: by + 44 * Math.sin(angleRad) + offset * 0.3 * Math.sin(perpAngle),
+      x2: mx, y2: my,
+      class: 'connector-child'
+    }));
+
+    // Member node
+    const mGroup = createEl('g', { style: 'cursor:pointer' });
+    mGroup.appendChild(createEl('rect', {
+      x: mx - 42, y: my - 22, width: 84, height: 44,
+      fill: '#16161a', stroke: level.color, 'stroke-width': '0.8', rx: '7', opacity: '0.9'
+    }));
+
+    // Colored top accent
+    mGroup.appendChild(createEl('rect', {
+      x: mx - 42, y: my - 22, width: 84, height: 3,
+      fill: level.color, rx: '7', opacity: '0.6'
+    }));
+
+    const nameT = createEl('text', { x: mx, y: my - 5, class: 'child-text', fill: '#e8e8f0', 'font-size': '9', 'font-family': 'Syne, sans-serif', 'font-weight': '600' });
+    nameT.textContent = member.name;
+    mGroup.appendChild(nameT);
+
+    const roleT = createEl('text', { x: mx, y: my + 8, class: 'child-label' });
+    roleT.textContent = member.role;
+    mGroup.appendChild(roleT);
+
+    // Hover dot indicator
+    const dot = createEl('circle', { cx: mx + 36, cy: my - 16, r: '4', fill: level.color, opacity: '0.8' });
+    mGroup.appendChild(dot);
+
+    mGroup.addEventListener('mouseenter', (e) => {
+      tooltip.innerHTML = `<strong>${member.name}</strong><br>${member.role}<br><br>
+        🔋 ${member.battery}%<br>
+        🎯 ${member.focus}<br>
+        ${member.blocker ? `⚠️ ${member.blocker}<br>` : '✅ No blockers<br>'}
+        ➡️ ${member.action}`;
+      tooltip.classList.add('visible');
+    });
+
+    mGroup.addEventListener('mousemove', (e) => {
+      tooltip.style.left = (e.clientX + 14) + 'px';
+      tooltip.style.top = (e.clientY - 10) + 'px';
+    });
+
+    mGroup.addEventListener('mouseleave', () => {
+      tooltip.classList.remove('visible');
+    });
+
+    svg.appendChild(mGroup);
+  });
+});
+
+// Insights bar
+const insights = document.getElementById('insights');
+const avgBattery = Math.round(teamData.reduce((s, m) => s + m.battery, 0) / teamData.length);
+const atRisk = teamData.filter(m => m.battery <= 25).length;
+const blockers = teamData.filter(m => m.blocker).length;
+const highEnergy = teamData.filter(m => m.battery >= 75).length;
+
+const cards = [
+  { value: avgBattery + '%', label: 'Team Avg Battery', sub: 'This week', color: avgBattery >= 75 ? '#00e5a0' : avgBattery >= 50 ? '#fbbf24' : '#f87171' },
+  { value: atRisk, label: 'At Risk Members', sub: '≤ 25% battery', color: '#fb923c' },
+  { value: blockers, label: 'Active Blockers', sub: 'Need follow-up', color: '#7dd4fc' },
+  { value: highEnergy, label: 'High Energy', sub: '≥ 75% battery', color: '#00e5a0' },
+  { value: teamData.length, label: 'Team Size', sub: 'Members tracked', color: '#c084fc' },
+];
+
+cards.forEach(card => {
+  const div = document.createElement('div');
+  div.className = 'insight-card';
+  div.innerHTML = `<div class="insight-value" style="color:${card.color}">${card.value}</div>
+    <div class="insight-label">${card.label}</div>
+    <div class="insight-sub">${card.sub}</div>`;
+  insights.appendChild(div);
+});
+</script>
+</body>
+</html>
