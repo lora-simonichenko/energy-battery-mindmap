@@ -3,432 +3,1482 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Energy Battery — Team Mindmap</title>
+<title>Energy Battery — Design Team HUD</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
 
   :root {
-    --bg: #0d0d0f;
-    --surface: #16161a;
-    --border: #2a2a32;
-    --text: #e8e8f0;
-    --muted: #6b6b80;
-    --c100: #00e5a0;
-    --c75: #7dd4fc;
-    --c50: #fbbf24;
-    --c25: #fb923c;
-    --c0: #f87171;
-    --center: #c084fc;
+    --bg: #06060a;
+    --bg-grid: #0a0a12;
+    --surface: #11111a;
+    --surface-hi: #171724;
+    --border: #2a2a40;
+    --border-soft: rgba(0, 240, 255, 0.14);
+    --text: #e9e9f7;
+    --muted: #7d7d9c;
+    --c100: #39ff88;
+    --c75: #4fd8ff;
+    --c50: #ffd23f;
+    --c25: #ff9f43;
+    --c0: #ff3860;
+    --cyan: #00f0ff;
+    --magenta: #ff2fd6;
+    --purple: #b967ff;
+    --drain: #ff3860;
+    --energize: #39ff88;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html, body { height: 100%; }
+  html { background: var(--bg); }
+
   body {
-    background: var(--bg);
-    font-family: 'DM Sans', sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(185, 103, 255, 0.10), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(0, 240, 255, 0.08), transparent 45%),
+      repeating-linear-gradient(0deg, var(--bg-grid) 0px, var(--bg-grid) 38px, var(--bg) 39px, var(--bg) 39px),
+      repeating-linear-gradient(90deg, var(--bg-grid) 0px, var(--bg-grid) 38px, var(--bg) 39px, var(--bg) 39px),
+      var(--bg);
+    font-family: 'Rajdhani', sans-serif;
     color: var(--text);
-    min-height: 100vh;
+    height: 94vh;
+    margin: 0 auto;
     overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
   }
 
+  h1, h2, h3, .mono {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  /* ---------- Header / HUD frame ---------- */
   header {
-    padding: 2rem 3rem 1rem;
-    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    padding: 0.8rem 3rem 0.6rem;
+    border-bottom: 1px solid var(--border-soft);
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     gap: 1rem;
+    background: linear-gradient(180deg, rgba(0,240,255,0.05), transparent);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .brand-icon {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--cyan);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    box-shadow: 0 0 14px rgba(0,240,255,0.55), inset 0 0 10px rgba(0,240,255,0.25);
+    background: rgba(0,240,255,0.06);
   }
 
   header h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.4rem;
+    font-size: 1.25rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.04em;
     color: var(--text);
+    text-shadow: 0 0 12px rgba(0,240,255,0.35);
   }
 
-  header span {
-    font-size: 0.8rem;
+  header .subtitle {
+    font-size: 0.78rem;
     color: var(--muted);
-    font-weight: 300;
+    letter-spacing: 0.03em;
+    margin-top: 0.15rem;
+    display: block;
   }
 
-  .legend {
+  /* ---------- Tab nav ---------- */
+  nav.tabs {
     display: flex;
-    gap: 1.5rem;
-    padding: 0.8rem 3rem;
-    border-bottom: 1px solid var(--border);
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  nav.tabs button {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1.1rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  nav.tabs button:hover {
+    color: var(--text);
+    border-color: var(--cyan);
+  }
+
+  nav.tabs button.active {
+    color: #06060a;
+    background: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 16px rgba(0,240,255,0.6);
+  }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    flex-shrink: 0;
+    display: flex;
+    gap: 1.6rem;
+    padding: 0.4rem 3rem;
+    border-bottom: 1px solid var(--border-soft);
     flex-wrap: wrap;
   }
 
   .legend-item {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.75rem;
+    gap: 0.45rem;
+    font-size: 0.74rem;
     color: var(--muted);
+    letter-spacing: 0.02em;
   }
 
   .legend-dot {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  /* ---------- Tab panels ---------- */
+  .tab-panel { display: none; flex-direction: column; min-height: 0; min-width: 0; }
+  .tab-panel.active { display: flex; flex: 1 1 auto; min-height: 0; }
+
+  .panel-heading {
+    flex-shrink: 0;
+    padding: 0.4rem 3rem 0.1rem;
+  }
+
+  .panel-heading h2 {
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    color: var(--cyan);
+    text-shadow: 0 0 10px rgba(0,240,255,0.3);
+  }
+
+  .panel-heading p {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+    max-width: 720px;
   }
 
   .mindmap-container {
     width: 100%;
-    overflow: auto;
-    padding: 2rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0.2rem 0.6rem 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
   }
 
-  svg {
-    display: block;
-    margin: 0 auto;
+  svg.mindmap { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; touch-action: none; }
+
+  .zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 20;
   }
 
-  /* Node styles */
-  .node-center circle {
-    fill: #1e1020;
-    stroke: var(--center);
-    stroke-width: 2;
-  }
-
-  .node-center text {
-    fill: var(--center);
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 13px;
-    text-anchor: middle;
-    dominant-baseline: central;
-  }
-
-  .battery-node rect {
-    rx: 10;
-    stroke-width: 1.5;
-  }
-
-  .battery-label {
-    font-family: 'Syne', sans-serif;
+  .zoom-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    background: rgba(8, 10, 20, 0.78);
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
     font-weight: 700;
-    font-size: 11px;
-    text-anchor: middle;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    line-height: 1;
+    user-select: none;
   }
 
-  .battery-pct {
-    font-family: 'Syne', sans-serif;
+  .zoom-btn:hover {
+    background: rgba(0, 240, 255, 0.15);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .zoom-btn:active { transform: translateY(0); }
+
+  /* Node text */
+  .node-center-label {
+    fill: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
     font-weight: 800;
-    font-size: 16px;
-    text-anchor: middle;
-  }
-
-  .child-node rect {
-    fill: var(--surface);
-    stroke: var(--border);
-    stroke-width: 1;
-    rx: 6;
-  }
-
-  .child-text {
-    font-size: 9.5px;
-    fill: var(--text);
+    font-size: 12px;
     text-anchor: middle;
     dominant-baseline: central;
+    letter-spacing: 0.05em;
   }
 
-  .child-label {
-    font-size: 8px;
-    fill: var(--muted);
+  .node-label {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
     text-anchor: middle;
   }
 
-  .connector {
-    fill: none;
-    stroke-width: 1.5;
-    opacity: 0.35;
+  .node-sub {
+    font-family: 'Rajdhani', sans-serif;
+    text-anchor: middle;
   }
 
-  .connector-child {
-    fill: none;
-    stroke: var(--border);
-    stroke-width: 1;
-    stroke-dasharray: 3,3;
-    opacity: 0.5;
-  }
+  .conn-main { fill: none; stroke-width: 1.6; opacity: 0.45; }
+  .conn-child { fill: none; stroke-width: 1; stroke-dasharray: 2,4; opacity: 0.5; }
 
-  .team-member-dot {
-    cursor: pointer;
-    transition: r 0.2s;
-  }
+  .clickable { cursor: pointer; }
+  .clickable circle, .clickable rect { transition: filter 0.15s, r 0.15s; }
+  .clickable:hover circle:first-of-type { filter: brightness(1.35); }
 
+  /* ---------- Tooltip ---------- */
   .tooltip {
     position: fixed;
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--surface-hi);
+    border: 1px solid var(--cyan);
     border-radius: 8px;
     padding: 0.6rem 0.9rem;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.15s;
-    max-width: 200px;
+    max-width: 220px;
     line-height: 1.5;
-    z-index: 100;
+    z-index: 200;
+    box-shadow: 0 0 18px rgba(0,240,255,0.25);
   }
-
   .tooltip.visible { opacity: 1; }
-  .tooltip strong { color: var(--center); font-family: 'Syne', sans-serif; }
+  .tooltip strong { color: var(--cyan); font-family: 'Orbitron', sans-serif; font-size: 0.72rem; letter-spacing: 0.03em; }
+  .tooltip .hint { color: var(--muted); font-size: 0.66rem; margin-top: 0.3rem; display: block; }
 
-  .insight-bar {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1px;
-    border-top: 1px solid var(--border);
+  /* ---------- Modal (dive-deep) ---------- */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(4,4,8,0.55);
+    backdrop-filter: blur(2px);
+    z-index: 300;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.18s;
+  }
+  .modal-overlay.visible { opacity: 1; pointer-events: auto; }
+
+  .modal-panel {
+    position: fixed;
+    top: 0; right: 0;
+    height: 100vh;
+    width: 440px;
+    max-width: 92vw;
+    background: var(--surface-hi);
+    border-left: 1.5px solid var(--modal-color, var(--cyan));
+    border-radius: 14px 0 0 14px;
+    padding: 1.8rem 1.7rem 1.6rem;
+    box-shadow: -14px 0 34px var(--modal-glow, rgba(0,240,255,0.35)), 0 0 40px rgba(0,0,0,0.5);
+    transform: translateX(100%);
+    transition: transform 0.22s ease;
+    overflow-y: auto;
+  }
+  .modal-overlay.visible .modal-panel { transform: translateX(0); }
+
+  .modal-close {
+    float: right;
+    background: none; border: none; color: var(--muted);
+    font-family: 'Orbitron', sans-serif; font-size: 0.9rem;
+    cursor: pointer; line-height: 1;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  .modal-kicker {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--modal-color, var(--cyan));
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 0.3rem;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.15rem;
+  }
+
+  .modal-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .modal-stat-row {
+    display: flex;
+    gap: 1.4rem;
+    margin: 0.9rem 0 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .modal-stat .val {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+  }
+  .modal-stat .lbl {
+    font-size: 0.6rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.15rem;
+  }
+
+  .modal-section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0.9rem 0 0.5rem;
+  }
+
+  .modal-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .modal-list li {
+    font-size: 0.82rem;
+    padding: 0.5rem 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .modal-list li .impact-chip {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: 5px;
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .impact-chip.energize { background: rgba(57,255,136,0.15); color: var(--energize); }
+  .impact-chip.drain { background: rgba(255,56,96,0.15); color: var(--drain); }
+
+  .modal-note {
     margin-top: 1rem;
+    padding: 0.8rem 0.9rem;
+    background: var(--surface);
+    border-left: 3px solid var(--modal-color, var(--cyan));
+    border-radius: 0 8px 8px 0;
+    font-size: 0.8rem;
+  }
+  .modal-note strong { font-family: 'Orbitron', sans-serif; font-size: 0.72rem; color: var(--modal-color, var(--cyan)); }
+
+  .modal-panel.wide { width: 680px; }
+
+  .dive-header {
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+    flex-wrap: wrap;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
   }
 
-  .insight-card {
-    padding: 1.2rem 1.5rem;
-    border-right: 1px solid var(--border);
+  .dive-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    border: 2px solid currentColor;
+    background: rgba(255,255,255,0.03);
+    flex-shrink: 0;
   }
 
-  .insight-card:last-child { border-right: none; }
+  .dive-id .dive-name { font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1.05rem; }
+  .dive-id .dive-role { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
 
-  .insight-value {
-    font-family: 'Syne', sans-serif;
-    font-size: 2rem;
+  .dive-battery {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+  }
+
+  .dive-stat { text-align: center; min-width: 56px; }
+  .dive-stat-val { font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1.25rem; line-height: 1; }
+  .dive-stat-lbl { font-size: 0.58rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.2rem; }
+
+  .dive-highlight { text-align: center; min-width: 120px; }
+  .dive-highlight-val { font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 0.92rem; }
+  .dive-highlight-lbl { font-size: 0.58rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.2rem; }
+
+  .dive-body { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  @media (max-width: 640px) { .dive-body { grid-template-columns: 1fr; } }
+
+  .dive-col h3 { font-family: 'Orbitron', sans-serif; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.5rem; }
+  .dive-col.drain h3 { color: var(--drain); }
+  .dive-col.energize h3 { color: var(--energize); }
+  .dive-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .dive-col li { font-size: 0.8rem; padding: 0.5rem 0.7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; }
+  .dive-empty { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+
+  .rank-badge {
+    display: inline-block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    border: 1px solid currentColor;
+  }
+
+  /* ---------- Status bar ---------- */
+  .main-row {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+  }
+
+  .sidebar {
+    flex: 0 0 230px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border-soft);
+    border-right: 1px solid var(--border-soft);
+    overflow-y: auto;
+  }
+
+  .range-sidebar {
+    flex: 0 0 230px;
+    border-right: none;
+    border-left: 1px solid var(--border-soft);
+    padding: 1rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+  .range-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .range-modes { display: flex; flex-direction: column; gap: 0.4rem; }
+  .range-btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .range-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .range-btn.active {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 10px rgba(0,240,255,0.3), inset 0 0 8px rgba(0,240,255,0.12);
+  }
+  .range-week-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .range-week-nav.disabled { opacity: 0.4; pointer-events: none; }
+  .range-nav-btn {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .range-nav-btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+  .range-nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .range-week-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    color: var(--text);
+    text-align: center;
+    flex: 1 1 auto;
+  }
+  .range-meta { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.02em; }
+  .range-empty {
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--border);
+  }
+  .range-empty a { color: var(--cyan); }
+
+  .content-area {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .status-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0.9rem 1.3rem;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .status-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.15rem;
     font-weight: 800;
     line-height: 1;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 0 10px currentColor;
   }
 
-  .insight-label {
-    font-size: 0.72rem;
+  .status-label {
+    font-size: 0.66rem;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
 
-  .insight-sub {
-    font-size: 0.75rem;
-    color: var(--muted);
-    margin-top: 0.2rem;
-  }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
+
 <header>
-  <h1>Energy Battery — Team Mindmap</h1>
-  <span>Week of Feb 24, 2026 · UX Team · 8 members</span>
+  <div class="brand">
+    <div class="brand-icon">🔋</div>
+    <div>
+      <h1>ENERGY BATTERY — DESIGN TEAM HUD</h1>
+      <span class="subtitle" id="headerSubtitle">Loading team data…</span>
+    </div>
+  </div>
+  <nav class="tabs" id="tabNav">
+    <button data-tab="team" class="active">🔋 Team Mindmap</button>
+    <button data-tab="taskmap">📦 Resources</button>
+    <button data-tab="distribution">📊 Task Distribution</button>
+  </nav>
 </header>
 
 <div class="legend">
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c100)"></div> 100% Fully Charged</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c75)"></div> 75% Running Well</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c50)"></div> 50% Half Empty</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c25)"></div> 25% Running Low</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c0)"></div> 0% Drained</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c100); color:var(--c100)"></div> 100% Fully Charged</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c75); color:var(--c75)"></div> 75% Running Well</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c50); color:var(--c50)"></div> 50% Half Empty</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c25); color:var(--c25)"></div> 25% Running Low</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c0); color:var(--c0)"></div> 0% Drained</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--energize); color:var(--energize)"></div> RAG: Likes / energizes</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c50); color:var(--c50)"></div> RAG: Mildly drains</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--drain); color:var(--drain)"></div> RAG: Really drains</div>
 </div>
 
-<div class="mindmap-container">
-  <svg id="mindmap" width="1100" height="820" viewBox="0 0 1100 820"></svg>
+<div class="main-row">
+  <aside class="sidebar" id="statusBar"></aside>
+  <div class="content-area">
+
+<!-- TAB 1: Team Mindmap -->
+<div class="tab-panel active" id="tab-team">
+  <div class="panel-heading">
+    <h2>TEAM MINDMAP · TEAM ENERGY, DESIGNER BY DESIGNER</h2>
+    <p>Big center circle = whole team's average energy. Each ring circle is one designer, sized by how many tasks they carry and colored by their battery. The small dots next to each designer are RAG statuses — green = likes/energizes, amber = mildly drains, red = really drains. Click anything to dive in.</p>
+  </div>
+  <div class="mindmap-container">
+    <svg id="svgTeam" class="mindmap" width="1600" height="820" viewBox="0 0 1600 820"></svg>
+    <div class="zoom-controls" data-zoom-target="svgTeam">
+      <button class="zoom-btn" data-action="in" title="Zoom in">+</button>
+      <button class="zoom-btn" data-action="out" title="Zoom out">&minus;</button>
+      <button class="zoom-btn" data-action="reset" title="Reset view">&#8635;</button>
+    </div>
+  </div>
 </div>
 
-<div class="insight-bar" id="insights"></div>
+<!-- TAB 2: Task Energy Map -->
+<div class="tab-panel" id="tab-taskmap">
+  <div class="panel-heading">
+    <h2>TEAM RESOURCES · EFFORT BY WORK AREA</h2>
+    <p>Design Team in the center. Each surrounding circle is a work area, sized by effort — more designers contributing means a bigger circle (e.g. Craft &amp; Making is large because five designers touch it). Click a circle to see who's on it.</p>
+  </div>
+  <div class="mindmap-container">
+    <svg id="svgTaskMap" class="mindmap" width="1900" height="1120" viewBox="0 0 1900 1120"></svg>
+    <div class="zoom-controls" data-zoom-target="svgTaskMap">
+      <button class="zoom-btn" data-action="in" title="Zoom in">+</button>
+      <button class="zoom-btn" data-action="out" title="Zoom out">&minus;</button>
+      <button class="zoom-btn" data-action="reset" title="Reset view">&#8635;</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: Task Distribution -->
+<div class="tab-panel" id="tab-distribution">
+  <div class="panel-heading">
+    <h2>TASK DISTRIBUTION · TEAM-WIDE, BY WORK TYPE</h2>
+    <p>All individual tasks rolled up into work categories. Node size = how much of the team's energy that category moves; color = net energizing (green) vs draining (red). Click a category to see who's affected.</p>
+  </div>
+  <div class="mindmap-container">
+    <svg id="svgDistribution" class="mindmap" width="1500" height="880" viewBox="0 0 1500 880"></svg>
+    <div class="zoom-controls" data-zoom-target="svgDistribution">
+      <button class="zoom-btn" data-action="in" title="Zoom in">+</button>
+      <button class="zoom-btn" data-action="out" title="Zoom out">&minus;</button>
+      <button class="zoom-btn" data-action="reset" title="Reset view">&#8635;</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+  <aside class="sidebar range-sidebar" id="rangeSidebar"></aside>
+</div>
 
 <div class="tooltip" id="tooltip"></div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-panel" id="modalPanel"></div>
+</div>
 
 <script>
-const W = 1100, H = 820, CX = 550, CY = 410;
+/* ===================== DATA ===================== */
 
-// Simulated team data
-const teamData = [
-  { name: "Sara K.", role: "Lead Designer", battery: 75, blocker: "Waiting on product specs", focus: "Design system", action: "Clarify priorities with PM" },
-  { name: "Mia R.", role: "UX Researcher", battery: 100, blocker: null, focus: "User interviews", action: "Share findings in Friday sync" },
-  { name: "Jake T.", role: "UI Designer", battery: 25, blocker: "Too many review cycles", focus: "Mobile flows", action: "Reduce review loops — discuss process" },
-  { name: "Priya S.", role: "Product Designer", battery: 50, blocker: "Unclear success metrics", focus: "Onboarding redesign", action: "Align with analytics team" },
-  { name: "Leo N.", role: "Interaction Designer", battery: 75, blocker: null, focus: "Prototyping", action: "Explore motion library" },
-  { name: "Chen W.", role: "UX Writer", battery: 0, blocker: "Burnout — too many projects", focus: "Content audit", action: "Urgent: reduce workload, 1:1 today" },
-  { name: "Ava M.", role: "Design Ops", battery: 50, blocker: "Tool access issues", focus: "Process docs", action: "Escalate IT request" },
-  { name: "Tom B.", role: "Visual Designer", battery: 100, blocker: null, focus: "Brand refresh", action: "Potential mentor for team" },
-];
+let teamData = [];
 
-const batteryLevels = [
-  { pct: 100, color: "#00e5a0", label: "Fully Charged", angle: -100 },
-  { pct: 75,  color: "#7dd4fc", label: "Running Well",  angle: -40  },
-  { pct: 50,  color: "#fbbf24", label: "Half Empty",    angle: 20   },
-  { pct: 25,  color: "#fb923c", label: "Running Low",   angle: 80   },
-  { pct: 0,   color: "#f87171", label: "Drained",       angle: 140  },
-];
+const CATEGORY_OF = {
+  "Energy Drains": "Energy Drains",
+  "Heavy Projects": "Heavy Projects",
+  "Energy Bringers": "Energy Bringers",
+  "Inspiring Work": "Inspiring Work",
+};
 
-const svg = document.getElementById('mindmap');
-const tooltip = document.getElementById('tooltip');
+const levelColor = { 100: 'var(--c100)', 75: 'var(--c75)', 50: 'var(--c50)', 25: 'var(--c25)', 0: 'var(--c0)' };
+const levelColorHex = { 100: '#39ff88', 75: '#4fd8ff', 50: '#ffd23f', 25: '#ff9f43', 0: '#ff3860' };
+const rankLabel = { 100: 'S-RANK', 75: 'A-RANK', 50: 'B-RANK', 25: 'C-RANK', 0: 'D-RANK' };
+const rankTag = { 100: 'FULLY CHARGED', 75: 'RUNNING WELL', 50: 'HALF EMPTY', 25: 'RUNNING LOW', 0: 'CRITICAL' };
 
-function toRad(deg) { return deg * Math.PI / 180; }
+/* ===================== SVG HELPERS ===================== */
 
 function createEl(tag, attrs) {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   return el;
 }
-
-function addText(parent, x, y, text, cls, dy=0) {
-  const t = createEl('text', { x, y: y+dy, class: cls });
+function addText(parent, x, y, text, cls, extra) {
+  const t = createEl('text', Object.assign({ x, y, class: cls }, extra || {}));
   t.textContent = text;
   parent.appendChild(t);
+  return t;
+}
+function toRad(deg) { return deg * Math.PI / 180; }
+
+/* ---------- Responsive canvas sizing: measure the real rendered SVG box so the
+   layout fills it exactly with a 1:1 unit-to-pixel viewBox (keeps circles round,
+   no letterboxing, no baked-in dead margins). ---------- */
+function sizeCanvas(svg, outerPad) {
+  const rect = svg.getBoundingClientRect();
+  const W = Math.max(400, Math.round(rect.width) || 1200);
+  const H = Math.max(300, Math.round(rect.height) || 700);
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.removeAttribute('preserveAspectRatio');
+  const ringRadius = Math.max(110, Math.min(W, H) / 2 - outerPad);
+  return { W: W, H: H, CX: W / 2, CY: H / 2, ringRadius: ringRadius };
+}
+function syncZoomBase(id, canvas) {
+  if (typeof zoomControllers !== 'undefined' && zoomControllers[id]) {
+    zoomControllers[id].updateBase({ x: 0, y: 0, w: canvas.W, h: canvas.H });
+  }
+}
+function debounce(fn, wait) {
+  let t;
+  return function () {
+    const args = arguments, ctx = this;
+    clearTimeout(t);
+    t = setTimeout(function () { fn.apply(ctx, args); }, wait);
+  };
 }
 
-// Draw center node
-const centerGroup = createEl('g', { class: 'node-center' });
-centerGroup.appendChild(createEl('circle', { cx: CX, cy: CY, r: 52, class: '' }));
-// Glow
-const glow = createEl('circle', { cx: CX, cy: CY, r: 60, fill: 'none', stroke: '#c084fc', 'stroke-width': '1', opacity: '0.2' });
-centerGroup.appendChild(glow);
-addText(centerGroup, CX, CY-8, 'TEAM', 'node-center');
-addText(centerGroup, CX, CY+8, 'ENERGY', 'node-center');
-svg.appendChild(centerGroup);
+const tooltip = document.getElementById('tooltip');
+function showTooltip(html) { tooltip.innerHTML = html; tooltip.classList.add('visible'); }
+function moveTooltip(e) { tooltip.style.left = (e.clientX + 14) + 'px'; tooltip.style.top = (e.clientY - 10) + 'px'; }
+function hideTooltip() { tooltip.classList.remove('visible'); }
 
-// For each battery level
-const levelRadius = 230;
-const memberRadius = 150;
+const modalOverlay = document.getElementById('modalOverlay');
+const modalPanel = document.getElementById('modalPanel');
+function openModal(html, color, wide) {
+  modalPanel.classList.toggle('wide', !!wide);
+  modalPanel.style.setProperty('--modal-color', color);
+  modalPanel.style.setProperty('--modal-glow', color.startsWith('#') ? hexToRgba(color, 0.35) : 'rgba(0,240,255,0.35)');
+  modalPanel.innerHTML = `<button class="modal-close" onclick="closeModal()">✕ CLOSE</button>` + html;
+  modalOverlay.classList.add('visible');
+}
+function batteryIconHTML(pct, color, size) {
+  size = size || 20;
+  const w = size, h = size * 0.48, capW = size * 0.12;
+  const innerW = w - 3;
+  const fillW = Math.max(0, (innerW - 2) * (pct / 100));
+  return `<svg width="${w + capW}" height="${h}" viewBox="0 0 ${w + capW} ${h}" style="color:${color};flex-shrink:0">
+    <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"></rect>
+    <rect x="${w}" y="${h * 0.28}" width="${capW}" height="${h * 0.44}" rx="1" fill="currentColor"></rect>
+    <rect x="2" y="2" width="${fillW}" height="${h - 4}" rx="1" fill="currentColor"></rect>
+  </svg>`;
+}
+function closeModal() { modalOverlay.classList.remove('visible'); }
+modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+function hexToRgba(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return `rgba(${r},${g},${b},${a})`;
+}
 
-batteryLevels.forEach(level => {
-  const angleRad = toRad(level.angle);
-  const bx = CX + levelRadius * Math.cos(angleRad);
-  const by = CY + levelRadius * Math.sin(angleRad);
+/* ===================== TAB 1 — TEAM MINDMAP (by charge level) ===================== */
 
-  // Line center → battery node
-  const line = createEl('line', {
-    x1: CX + 52 * Math.cos(angleRad),
-    y1: CY + 52 * Math.sin(angleRad),
-    x2: bx - 44 * Math.cos(angleRad),
-    y2: by - 44 * Math.sin(angleRad),
-    class: 'connector',
-    stroke: level.color
-  });
-  svg.appendChild(line);
+function ragOf(task) {
+  if (task.type === 'energize') return { level: 'G', color: '#39ff88', word: 'Likes doing this' };
+  if (task.impact >= 4) return { level: 'R', color: '#ff3860', word: 'Really drains them' };
+  return { level: 'A', color: '#ffd23f', word: 'Mildly drains them' };
+}
 
-  // Battery node
-  const bGroup = createEl('g', {});
-  const bRect = createEl('rect', {
-    x: bx - 44, y: by - 28, width: 88, height: 56,
-    fill: '#0d0d0f', stroke: level.color, 'stroke-width': '1.5', rx: '10'
-  });
-  bGroup.appendChild(bRect);
+function teamAvgBattery() { return teamData.length ? Math.round(teamData.reduce((s, m) => s + m.battery, 0) / teamData.length) : 0; }
 
-  // Battery fill bar
-  const fillW = 72 * (level.pct / 100);
-  if (fillW > 0) {
-    const fill = createEl('rect', {
-      x: bx - 36, y: by + 8, width: fillW, height: 8,
-      fill: level.color, rx: '3', opacity: '0.3'
-    });
-    bGroup.appendChild(fill);
+function renderTeamTab() {
+  const svg = document.getElementById('svgTeam');
+  svg.innerHTML = '';
+  const canvas = sizeCanvas(svg, 150);
+  syncZoomBase('svgTeam', canvas);
+  const CX = canvas.CX, CY = canvas.CY;
+  const n = teamData.length;
+  const avg = teamAvgBattery();
+  const avgColor = avg >= 75 ? '#39ff88' : avg >= 50 ? '#ffd23f' : '#ff3860';
+  const atRisk = teamData.filter(m => m.battery <= 25).length;
+
+  // Big center circle — whole team's energy
+  const centerGroup = createEl('g', { class: 'clickable' });
+  centerGroup.appendChild(createEl('circle', { cx: CX, cy: CY, r: 66, fill: '#0e0e18', stroke: avgColor, 'stroke-width': 2.4, filter: 'url(#glow)' }));
+  addText(centerGroup, CX, CY - 20, 'TEAM ENERGY', 'node-sub', { fill: 'var(--muted)', 'font-size': 8, 'font-family': "'Orbitron', sans-serif", opacity: 0.85 });
+  addText(centerGroup, CX, CY + 4, avg + '%', 'node-label', { fill: avgColor, 'font-size': 24 });
+  addText(centerGroup, CX, CY + 22, 'AVG BATTERY', 'node-sub', { fill: avgColor, 'font-size': 7.5, opacity: 0.75, 'font-family': "'Orbitron', sans-serif" });
+  centerGroup.addEventListener('mouseenter', () => showTooltip(`<strong>Team Energy</strong><br>${avg}% average · ${atRisk} at risk<br><span class="hint">Click for team summary</span>`));
+  centerGroup.addEventListener('mousemove', moveTooltip);
+  centerGroup.addEventListener('mouseleave', hideTooltip);
+  centerGroup.addEventListener('click', () => openTeamSummaryModal());
+  svg.appendChild(centerGroup);
+
+  const ringRadius = canvas.ringRadius;
+
+  // Circle size = workload (task count), with battery as a secondary factor
+  const taskCounts = teamData.map(m => m.tasks.length);
+  const minTasks = Math.min(...taskCounts), maxTasks = Math.max(...taskCounts);
+  function nodeRadiusFor(member) {
+    const batteryPart = 18 + (member.battery / 100) * 14;
+    const taskPart = maxTasks === minTasks ? 8 : ((member.tasks.length - minTasks) / (maxTasks - minTasks)) * 16;
+    return batteryPart + taskPart;
   }
-  // Battery fill outline
-  bGroup.appendChild(createEl('rect', {
-    x: bx - 36, y: by + 8, width: 72, height: 8,
-    fill: 'none', stroke: level.color, 'stroke-width': '0.8', rx: '3', opacity: '0.4'
-  }));
 
-  const pctText = createEl('text', { x: bx, y: by - 6, class: 'battery-pct', fill: level.color });
-  pctText.textContent = level.pct + '%';
-  bGroup.appendChild(pctText);
+  // One ring circle per designer — sized & colored by their own battery
+  teamData.forEach((member, i) => {
+    const angle = (360 / n) * i - 90;
+    const angleRad = toRad(angle);
+    const color = levelColorHex[member.battery];
+    const r = nodeRadiusFor(member);
+    const dx = CX + ringRadius * Math.cos(angleRad);
+    const dy = CY + ringRadius * Math.sin(angleRad);
 
-  const labelText = createEl('text', { x: bx, y: by + 24, class: 'battery-label', fill: level.color, opacity: '0.7', 'font-size': '8' });
-  labelText.textContent = level.label;
-  bGroup.appendChild(labelText);
-
-  svg.appendChild(bGroup);
-
-  // Members at this level
-  const members = teamData.filter(m => m.battery === level.pct);
-  const spread = 70;
-  const perpAngle = angleRad + Math.PI / 2;
-
-  members.forEach((member, i) => {
-    const offset = members.length === 1 ? 0 : (i - (members.length - 1) / 2) * spread;
-    const mx = bx + (memberRadius) * Math.cos(angleRad) + offset * Math.cos(perpAngle);
-    const my = by + (memberRadius) * Math.sin(angleRad) + offset * Math.sin(perpAngle);
-
-    // Line battery → member
     svg.appendChild(createEl('line', {
-      x1: bx + 44 * Math.cos(angleRad) + offset * 0.3 * Math.cos(perpAngle),
-      y1: by + 44 * Math.sin(angleRad) + offset * 0.3 * Math.sin(perpAngle),
-      x2: mx, y2: my,
-      class: 'connector-child'
+      x1: CX + 66 * Math.cos(angleRad), y1: CY + 66 * Math.sin(angleRad),
+      x2: dx - r * Math.cos(angleRad), y2: dy - r * Math.sin(angleRad),
+      class: 'conn-main', stroke: color
     }));
 
-    // Member node
-    const mGroup = createEl('g', { style: 'cursor:pointer' });
-    mGroup.appendChild(createEl('rect', {
-      x: mx - 42, y: my - 22, width: 84, height: 44,
-      fill: '#16161a', stroke: level.color, 'stroke-width': '0.8', rx: '7', opacity: '0.9'
-    }));
+    const dGroup = createEl('g', { class: 'clickable' });
+    dGroup.appendChild(createEl('circle', { cx: dx, cy: dy, r: r, fill: '#12121c', stroke: color, 'stroke-width': 2, filter: 'url(#glow)' }));
+    addText(dGroup, dx, dy - 2, member.initials, 'node-label', { fill: color, 'font-size': 12 });
+    addText(dGroup, dx, dy + 12, member.battery + '%', 'node-sub', { fill: color, 'font-size': 7.5, opacity: 0.85 });
+    dGroup.addEventListener('mouseenter', () => showTooltip(`<strong>${member.name}</strong> · ${rankLabel[member.battery]}<br>${member.role} — ${member.battery}%<br><span class="hint">Click to open status card</span>`));
+    dGroup.addEventListener('mousemove', moveTooltip);
+    dGroup.addEventListener('mouseleave', hideTooltip);
+    dGroup.addEventListener('click', () => openTeamModal(member, color));
+    svg.appendChild(dGroup);
 
-    // Colored top accent
-    mGroup.appendChild(createEl('rect', {
-      x: mx - 42, y: my - 22, width: 84, height: 3,
-      fill: level.color, rx: '7', opacity: '0.6'
-    }));
+    const labelY = dy + (Math.sin(angleRad) < 0 ? -r - 10 : r + 16);
+    addText(svg, dx, labelY, member.name, 'node-sub', { fill: 'var(--muted)', 'font-size': 9, 'font-family': "'Orbitron', sans-serif" });
 
-    const nameT = createEl('text', { x: mx, y: my - 5, class: 'child-text', fill: '#e8e8f0', 'font-size': '9', 'font-family': 'Syne, sans-serif', 'font-weight': '600' });
-    nameT.textContent = member.name;
-    mGroup.appendChild(nameT);
+    // Small RAG satellite dots — what this designer likes / mildly dislikes / really dislikes
+    const tasks = member.tasks;
+    const clusterRadius = r + 34;
+    const spacing = 14;
+    const perpAngle = angleRad + Math.PI / 2;
 
-    const roleT = createEl('text', { x: mx, y: my + 8, class: 'child-label' });
-    roleT.textContent = member.role;
-    mGroup.appendChild(roleT);
+    tasks.forEach((task, j) => {
+      const offset = (j - (tasks.length - 1) / 2) * spacing;
+      const jx = dx + clusterRadius * Math.cos(angleRad) + offset * Math.cos(perpAngle);
+      const jy = dy + clusterRadius * Math.sin(angleRad) + offset * Math.sin(perpAngle);
+      const rag = ragOf(task);
 
-    // Hover dot indicator
-    const dot = createEl('circle', { cx: mx + 36, cy: my - 16, r: '4', fill: level.color, opacity: '0.8' });
-    mGroup.appendChild(dot);
+      svg.appendChild(createEl('line', {
+        x1: dx + r * Math.cos(angleRad) + offset * 0.3 * Math.cos(perpAngle),
+        y1: dy + r * Math.sin(angleRad) + offset * 0.3 * Math.sin(perpAngle),
+        x2: jx, y2: jy, class: 'conn-child', stroke: rag.color
+      }));
 
-    mGroup.addEventListener('mouseenter', (e) => {
-      tooltip.innerHTML = `<strong>${member.name}</strong><br>${member.role}<br><br>
-        🔋 ${member.battery}%<br>
-        🎯 ${member.focus}<br>
-        ${member.blocker ? `⚠️ ${member.blocker}<br>` : '✅ No blockers<br>'}
-        ➡️ ${member.action}`;
-      tooltip.classList.add('visible');
+      const rGroup = createEl('g', { class: 'clickable' });
+      rGroup.appendChild(createEl('circle', { cx: jx, cy: jy, r: 5.5, fill: rag.color, opacity: 0.85, stroke: rag.color, 'stroke-width': 1, filter: 'url(#glow)' }));
+      rGroup.addEventListener('mouseenter', () => showTooltip(`<strong>${task.name}</strong><br>${member.name} · ${rag.word} (${rag.level})<br><span class="hint">Click to dive in</span>`));
+      rGroup.addEventListener('mousemove', moveTooltip);
+      rGroup.addEventListener('mouseleave', hideTooltip);
+      rGroup.addEventListener('click', (e) => { e.stopPropagation(); openTaskModal(task, member); });
+      svg.appendChild(rGroup);
     });
-
-    mGroup.addEventListener('mousemove', (e) => {
-      tooltip.style.left = (e.clientX + 14) + 'px';
-      tooltip.style.top = (e.clientY - 10) + 'px';
-    });
-
-    mGroup.addEventListener('mouseleave', () => {
-      tooltip.classList.remove('visible');
-    });
-
-    svg.appendChild(mGroup);
   });
+}
+
+function openTeamSummaryModal() {
+  const avg = teamAvgBattery();
+  const avgColor = avg >= 75 ? '#39ff88' : avg >= 50 ? '#ffd23f' : '#ff3860';
+  const atRisk = teamData.filter(m => m.battery <= 25).length;
+  const sorted = [...teamData].sort((a, b) => b.battery - a.battery);
+  const html = `
+    <div class="modal-kicker">TEAM SUMMARY</div>
+    <div class="modal-title">Team Energy</div>
+    <div class="modal-sub">${teamData.length} member${teamData.length === 1 ? '' : 's'} tracked · ${currentRangeInfo().label}</div>
+    <div class="modal-stat-row">
+      <div class="modal-stat"><div class="val" style="color:${avgColor}">${avg}%</div><div class="lbl">Avg Battery</div></div>
+      <div class="modal-stat"><div class="val" style="color:#ff9f43">${atRisk}</div><div class="lbl">At Risk</div></div>
+    </div>
+    <div class="modal-section-title">Leaderboard</div>
+    <ul class="modal-list">
+      ${sorted.map(m => `<li>${m.name} — ${m.role}<span class="impact-chip ${m.battery >= 50 ? 'energize' : 'drain'}">${m.battery}%</span></li>`).join('')}
+    </ul>
+  `;
+  openModal(html, avgColor);
+}
+
+function openTeamModal(member, color) {
+  const energizers = member.tasks.filter(t => t.type === 'energize');
+  const drains = member.tasks.filter(t => t.type === 'drain');
+  const biggestDrain = drains.length ? drains.reduce((a, b) => b.impact > a.impact ? b : a) : null;
+  const topEnergizer = energizers.length ? energizers.reduce((a, b) => b.impact > a.impact ? b : a) : null;
+  const first = member.name.split(' ')[0];
+
+  const html = `
+    <div class="dive-header">
+      <div class="dive-avatar" style="border-color:${color}; color:${color}">${member.initials}</div>
+      <div class="dive-id">
+        <div class="dive-name">${member.name}</div>
+        <div class="dive-role">${member.role}</div>
+      </div>
+      <div class="dive-battery" style="color:${color}">${batteryIconHTML(member.battery, color, 24)}<span>${member.battery}%</span></div>
+      <div class="dive-stat"><div class="dive-stat-val" style="color:var(--drain)">${drains.length}</div><div class="dive-stat-lbl">Drains</div></div>
+      <div class="dive-stat"><div class="dive-stat-val" style="color:var(--energize)">${energizers.length}</div><div class="dive-stat-lbl">Energizers</div></div>
+      ${biggestDrain ? `<div class="dive-highlight"><div class="dive-highlight-val" style="color:var(--drain)">${biggestDrain.name}</div><div class="dive-highlight-lbl">Biggest Drain</div></div>` : ''}
+      ${topEnergizer ? `<div class="dive-highlight"><div class="dive-highlight-val" style="color:var(--energize)">${topEnergizer.name}</div><div class="dive-highlight-lbl">Top Energizer</div></div>` : ''}
+    </div>
+    <div class="dive-body">
+      <div class="dive-col drain">
+        <h3>What's draining ${first}</h3>
+        ${drains.length ? `<ul>${drains.map(t => `<li><strong>${t.name}:</strong> ${t.detail || ''}</li>`).join('')}</ul>` : `<div class="dive-empty">No drains reported.</div>`}
+      </div>
+      <div class="dive-col energize">
+        <h3>What's energizing ${first}</h3>
+        ${energizers.length ? `<ul>${energizers.map(t => `<li><strong>${t.name}:</strong> ${t.detail || ''}</li>`).join('')}</ul>` : `<div class="dive-empty">No energizers reported.</div>`}
+      </div>
+    </div>
+    ${member.blocker ? `<div class="modal-note" style="border-left-color:var(--drain)"><strong style="color:var(--drain)">⚠ Blocker</strong><br>${member.blocker}</div>` : ''}
+    <div class="modal-note"><strong>➡ Next step</strong><br>${member.action}</div>
+  `;
+  openModal(html, color, true);
+}
+
+/* ===================== TAB 2 — TASK ENERGY MAP (all teammates, one mindmap) ===================== */
+
+function renderTaskMapTab() {
+  const svg = document.getElementById('svgTaskMap');
+  svg.innerHTML = '';
+  const canvas = sizeCanvas(svg, 95);
+  syncZoomBase('svgTaskMap', canvas);
+  const CX = canvas.CX, CY = canvas.CY;
+  const cats = buildCategoryAggregates();
+  const n = cats.length;
+  const ringRadius = canvas.ringRadius;
+  const totalTasks = teamData.reduce((s, m) => s + m.tasks.length, 0);
+
+  const catsWithEffort = cats.map(cat => ({ ...cat, contributors: new Set(cat.entries.map(e => e.person)).size }));
+  const maxContrib = Math.max(...catsWithEffort.map(c => c.contributors));
+  const minContrib = Math.min(...catsWithEffort.map(c => c.contributors));
+
+  function effortColor(count) {
+    if (count >= maxContrib) return '#00f0ff';
+    if (count >= Math.ceil(maxContrib * 0.6)) return '#4fd8ff';
+    if (count >= Math.ceil(maxContrib * 0.34)) return '#b967ff';
+    return '#8a8aad';
+  }
+  function effortRadius(count) {
+    if (maxContrib === minContrib) return 44;
+    return 26 + ((count - minContrib) / (maxContrib - minContrib)) * 34;
+  }
+
+  const centerGroup = createEl('g', { class: 'clickable' });
+  centerGroup.appendChild(createEl('circle', { cx: CX, cy: CY, r: 66, fill: '#0e0e18', stroke: 'var(--cyan)', 'stroke-width': 2.4, filter: 'url(#glow)' }));
+  addText(centerGroup, CX, CY - 20, 'DESIGN TEAM', 'node-sub', { fill: 'var(--muted)', 'font-size': 8, 'font-family': "'Orbitron', sans-serif", opacity: 0.85 });
+  addText(centerGroup, CX, CY + 4, totalTasks, 'node-label', { fill: '#00f0ff', 'font-size': 24 });
+  addText(centerGroup, CX, CY + 22, 'TOTAL TASKS', 'node-sub', { fill: '#00f0ff', 'font-size': 7.5, opacity: 0.75, 'font-family': "'Orbitron', sans-serif" });
+  centerGroup.addEventListener('mouseenter', () => showTooltip(`<strong>Design Team</strong><br>${totalTasks} tasks across ${teamData.length} designers · ${cats.length} work areas<br><span class="hint">Click for team summary</span>`));
+  centerGroup.addEventListener('mousemove', moveTooltip);
+  centerGroup.addEventListener('mouseleave', hideTooltip);
+  centerGroup.addEventListener('click', () => openTeamSummaryModal());
+  svg.appendChild(centerGroup);
+
+  catsWithEffort.forEach((cat, i) => {
+    const angle = (360 / n) * i - 90;
+    const angleRad = toRad(angle);
+    const color = effortColor(cat.contributors);
+    const r = effortRadius(cat.contributors);
+    const nx = CX + ringRadius * Math.cos(angleRad);
+    const ny = CY + ringRadius * Math.sin(angleRad);
+
+    svg.appendChild(createEl('line', {
+      x1: CX + 66 * Math.cos(angleRad), y1: CY + 66 * Math.sin(angleRad),
+      x2: nx - r * Math.cos(angleRad), y2: ny - r * Math.sin(angleRad),
+      class: 'conn-main', stroke: color
+    }));
+
+    const g = createEl('g', { class: 'clickable' });
+    g.appendChild(createEl('circle', { cx: nx, cy: ny, r: r, fill: color, opacity: 0.15, stroke: color, 'stroke-width': 2, filter: 'url(#glow)' }));
+
+    const words = cat.name.split(' & ');
+    addText(g, nx, ny - 3, words[0], 'node-label', { fill: color, 'font-size': 10.5 });
+    if (words[1]) addText(g, nx, ny + 10, '& ' + words[1], 'node-label', { fill: color, 'font-size': 10.5 });
+    addText(g, nx, ny + r + 15, cat.contributors + ' CONTRIBUTOR' + (cat.contributors === 1 ? '' : 'S'), 'node-sub', { fill: color, 'font-size': 8, opacity: 0.85, 'font-family': "'Orbitron', sans-serif" });
+
+    g.addEventListener('mouseenter', () => showTooltip(`<strong>${cat.name}</strong><br>${cat.contributors} designer${cat.contributors === 1 ? '' : 's'} contributing · effort ${cat.magnitude}<br><span class="hint">Click to see who</span>`));
+    g.addEventListener('mousemove', moveTooltip);
+    g.addEventListener('mouseleave', hideTooltip);
+    g.addEventListener('click', () => openResourceModal(cat, color));
+    svg.appendChild(g);
+  });
+}
+
+function openResourceModal(cat, color) {
+  const map = {};
+  cat.entries.forEach(e => {
+    if (!map[e.person]) map[e.person] = { person: e.person, count: 0, effort: 0, tasks: [] };
+    map[e.person].count++; map[e.person].effort += e.impact; map[e.person].tasks.push(e.task);
+  });
+  const contributors = Object.values(map).sort((a, b) => b.effort - a.effort);
+  const html = `
+    <div class="modal-kicker">RESOURCE AREA</div>
+    <div class="modal-title">${cat.name}</div>
+    <div class="modal-sub">${contributors.length} designer${contributors.length === 1 ? '' : 's'} contributing</div>
+    <div class="modal-stat-row">
+      <div class="modal-stat"><div class="val" style="color:${color}">${contributors.length}</div><div class="lbl">Contributors</div></div>
+      <div class="modal-stat"><div class="val" style="color:${color}">${cat.magnitude}</div><div class="lbl">Total Effort</div></div>
+    </div>
+    <div class="modal-section-title">Who's contributing</div>
+    <ul class="modal-list">
+      ${contributors.map(c => `<li>${c.person} — ${c.tasks.join(', ')}<span class="impact-chip energize">⚙ ${c.effort}</span></li>`).join('')}
+    </ul>
+  `;
+  openModal(html, color);
+}
+
+function openTaskModal(task, member) {
+  const color = task.type === 'energize' ? '#39ff88' : '#ff3860';
+  const category = CATEGORY_OF[task.name] || 'Uncategorized';
+  const others = [];
+  teamData.forEach(m => {
+    m.tasks.forEach(t => {
+      if (t.name === task.name && m.name !== member.name) others.push({ name: m.name, type: t.type, impact: t.impact });
+    });
+  });
+  const html = `
+    <div class="modal-kicker">${task.type === 'energize' ? '⚡ ENERGIZING TASK' : '🔻 DRAINING TASK'} · ${category.toUpperCase()}</div>
+    <div class="modal-title">${task.name}</div>
+    <div class="modal-sub">Logged by ${member.name} · ${member.role}</div>
+    <div class="modal-stat-row">
+      <div class="modal-stat"><div class="val" style="color:${color}">${task.impact}/5</div><div class="lbl">Impact</div></div>
+      <div class="modal-stat"><div class="val" style="color:${color}">${task.type === 'energize' ? 'Energize' : 'Drain'}</div><div class="lbl">Effect</div></div>
+    </div>
+    ${others.length ? `
+      <div class="modal-section-title">Also logged by</div>
+      <ul class="modal-list">
+        ${others.map(o => `<li>${o.name}<span class="impact-chip ${o.type}">${o.type === 'energize' ? '⚡' : '🔻'} ${o.impact}/5</span></li>`).join('')}
+      </ul>
+    ` : `<div class="modal-section-title">Also logged by</div><div style="font-size:0.8rem;color:var(--muted)">Only ${member.name} has flagged this one so far.</div>`}
+    <div class="modal-note"><strong>Category</strong><br>${category}</div>
+  `;
+  openModal(html, color);
+}
+
+/* ===================== TAB 3 — TASK DISTRIBUTION (team-wide, by category) ===================== */
+
+function buildCategoryAggregates() {
+  const map = {};
+  teamData.forEach(m => {
+    m.tasks.forEach(t => {
+      const cat = CATEGORY_OF[t.name] || 'Uncategorized';
+      if (!map[cat]) map[cat] = { name: cat, net: 0, magnitude: 0, entries: [] };
+      map[cat].net += t.type === 'energize' ? t.impact : -t.impact;
+      map[cat].magnitude += t.impact;
+      map[cat].entries.push({ person: m.name, task: t.name, type: t.type, impact: t.impact });
+    });
+  });
+  return Object.values(map);
+}
+
+function netColor(net) {
+  if (net >= 15) return '#39ff88';
+  if (net >= 5) return '#4fd8ff';
+  if (net > -5) return '#ffd23f';
+  if (net >= -15) return '#ff9f43';
+  return '#ff3860';
+}
+
+function renderDistributionTab() {
+  const svg = document.getElementById('svgDistribution');
+  svg.innerHTML = '';
+  const canvas = sizeCanvas(svg, 90);
+  syncZoomBase('svgDistribution', canvas);
+  const CX = canvas.CX, CY = canvas.CY;
+  const cats = buildCategoryAggregates();
+  const n = cats.length;
+  const ringRadius = canvas.ringRadius;
+  const avg = teamAvgBattery();
+  const avgColor = avg >= 75 ? '#39ff88' : avg >= 50 ? '#ffd23f' : '#ff3860';
+
+  const mags = cats.map(c => c.magnitude);
+  const minM = Math.min(...mags), maxM = Math.max(...mags);
+  function radiusFor(m) {
+    if (maxM === minM) return 42;
+    return 28 + ((m - minM) / (maxM - minM)) * 30;
+  }
+
+  const centerGroup = createEl('g', { class: 'clickable' });
+  centerGroup.appendChild(createEl('circle', { cx: CX, cy: CY, r: 66, fill: '#0e0e18', stroke: avgColor, 'stroke-width': 2.4, filter: 'url(#glow)' }));
+  addText(centerGroup, CX, CY - 20, 'TASK TYPES', 'node-sub', { fill: 'var(--muted)', 'font-size': 8, 'font-family': "'Orbitron', sans-serif", opacity: 0.85 });
+  addText(centerGroup, CX, CY + 4, avg + '%', 'node-label', { fill: avgColor, 'font-size': 24 });
+  addText(centerGroup, CX, CY + 22, 'AVG BATTERY', 'node-sub', { fill: avgColor, 'font-size': 7.5, opacity: 0.75, 'font-family': "'Orbitron', sans-serif" });
+  centerGroup.addEventListener('mouseenter', () => showTooltip(`<strong>Task Types</strong><br>Team energy: ${avg}% average<br><span class="hint">Click for team summary</span>`));
+  centerGroup.addEventListener('mousemove', moveTooltip);
+  centerGroup.addEventListener('mouseleave', hideTooltip);
+  centerGroup.addEventListener('click', () => openTeamSummaryModal());
+  svg.appendChild(centerGroup);
+
+  cats.forEach((cat, i) => {
+    const angle = (360 / n) * i - 90;
+    const angleRad = toRad(angle);
+    const color = netColor(cat.net);
+    const r = radiusFor(cat.magnitude);
+    const nx = CX + ringRadius * Math.cos(angleRad);
+    const ny = CY + ringRadius * Math.sin(angleRad);
+
+    svg.appendChild(createEl('line', {
+      x1: CX + 66 * Math.cos(angleRad), y1: CY + 66 * Math.sin(angleRad),
+      x2: nx - r * Math.cos(angleRad), y2: ny - r * Math.sin(angleRad),
+      class: 'conn-main', stroke: color
+    }));
+
+    const g = createEl('g', { class: 'clickable' });
+    g.appendChild(createEl('circle', { cx: nx, cy: ny, r: r, fill: color, opacity: 0.14, stroke: color, 'stroke-width': 2, filter: 'url(#glow)' }));
+
+    const words = cat.name.split(' & ');
+    addText(g, nx, ny - 3, words[0], 'node-label', { fill: color, 'font-size': 10.5 });
+    if (words[1]) addText(g, nx, ny + 10, '& ' + words[1], 'node-label', { fill: color, 'font-size': 10.5 });
+    addText(g, nx, ny + r + 15, (cat.net > 0 ? '+' : '') + cat.net + ' NET', 'node-sub', { fill: color, 'font-size': 8.5, opacity: 0.85, 'font-family': "'Orbitron', sans-serif" });
+
+    g.addEventListener('mouseenter', () => showTooltip(`<strong>${cat.name}</strong><br>Net energy: ${cat.net > 0 ? '+' : ''}${cat.net} · ${cat.entries.length} entries<br><span class="hint">Click to see the breakdown</span>`));
+    g.addEventListener('mousemove', moveTooltip);
+    g.addEventListener('mouseleave', hideTooltip);
+    g.addEventListener('click', () => openCategoryModal(cat, color));
+
+    svg.appendChild(g);
+  });
+}
+
+function openCategoryModal(cat, color) {
+  const energizers = cat.entries.filter(e => e.type === 'energize');
+  const drains = cat.entries.filter(e => e.type === 'drain');
+  const html = `
+    <div class="modal-kicker">TASK CATEGORY</div>
+    <div class="modal-title">${cat.name}</div>
+    <div class="modal-sub">${cat.entries.length} logged entries across the team</div>
+    <div class="modal-stat-row">
+      <div class="modal-stat"><div class="val" style="color:${color}">${cat.net > 0 ? '+' : ''}${cat.net}</div><div class="lbl">Net energy</div></div>
+      <div class="modal-stat"><div class="val" style="color:var(--energize)">${energizers.length}</div><div class="lbl">Energizing</div></div>
+      <div class="modal-stat"><div class="val" style="color:var(--drain)">${drains.length}</div><div class="lbl">Draining</div></div>
+    </div>
+    <div class="modal-section-title">Who's affected</div>
+    <ul class="modal-list">
+      ${cat.entries.map(e => `<li>${e.person} — ${e.task}<span class="impact-chip ${e.type}">${e.type === 'energize' ? '⚡' : '🔻'} ${e.impact}/5</span></li>`).join('')}
+    </ul>
+  `;
+  openModal(html, color);
+}
+
+/* ===================== STATUS BAR ===================== */
+
+function renderStatusBar() {
+  const bar = document.getElementById('statusBar');
+  bar.innerHTML = '';
+  const avg = teamAvgBattery();
+  const atRisk = teamData.filter(m => m.battery <= 25).length;
+  const totalDrains = teamData.reduce((s, m) => s + m.tasks.filter(t => t.type === 'drain').length, 0);
+  const totalEnergizers = teamData.reduce((s, m) => s + m.tasks.filter(t => t.type === 'energize').length, 0);
+
+  const cards = [
+    { value: avg + '%', label: 'Team Avg Battery', color: avg >= 75 ? '#39ff88' : avg >= 50 ? '#ffd23f' : '#ff3860' },
+    { value: atRisk, label: 'At Risk (≤25%)', color: '#ff9f43' },
+    { value: totalEnergizers, label: 'Energizers Logged', color: '#39ff88' },
+    { value: totalDrains, label: 'Drains Logged', color: '#ff3860' },
+    { value: teamData.length, label: 'Team Size', color: '#b967ff' },
+  ];
+
+  cards.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'status-card';
+    div.innerHTML = `<div class="status-value" style="color:${c.color}">${c.value}</div><div class="status-label">${c.label}</div>`;
+    bar.appendChild(div);
+  });
+}
+
+/* ===================== TIME RANGE STATE ===================== */
+
+const NOTION_DB_URL = 'https://app.notion.com/p/6a3f88d1e1bb4571a9275de230c3b8bf';
+
+let weeksData = [];
+let anchorWeekStart = null;
+let rangeMode = 'week';
+
+function initialsOf(name) {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  const a = parts[0][0] || '';
+  const b = parts.length > 1 ? (parts[1][0] || '') : (parts[0][1] || '');
+  return (a + b).toUpperCase();
+}
+
+function bucketBattery(v) {
+  const levels = [100, 75, 50, 25, 0];
+  return levels.reduce((best, l) => Math.abs(l - v) < Math.abs(best - v) ? l : best, 100);
+}
+
+function rangeSpanDays(mode) {
+  return { week: 6, month: 29, '3month': 89, '6month': 179, year: 364 }[mode] || 6;
+}
+
+function parseISO(s) { return new Date(s + 'T00:00:00'); }
+function fmtShort(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+function fmtRange(d1, d2) { return fmtShort(d1) + ' → ' + fmtShort(d2); }
+
+function sortedWeekStarts() { return weeksData.map(w => w.weekStart).sort(); }
+
+function currentRangeInfo() {
+  const weekStarts = sortedWeekStarts();
+  if (!weekStarts.length) return { label: 'No data yet' };
+  const anchor = parseISO(anchorWeekStart || weekStarts[weekStarts.length - 1]);
+  if (rangeMode === 'week') {
+    const end = new Date(anchor); end.setDate(end.getDate() + 6);
+    return { label: fmtRange(anchor, end) };
+  }
+  const start = new Date(anchor); start.setDate(start.getDate() - rangeSpanDays(rangeMode));
+  return { label: fmtRange(start, anchor) };
+}
+
+function getIncludedWeeks() {
+  if (!weeksData.length) return [];
+  if (rangeMode === 'week') {
+    return weeksData.filter(w => w.weekStart === anchorWeekStart);
+  }
+  const weekStarts = sortedWeekStarts();
+  const anchor = parseISO(anchorWeekStart || weekStarts[weekStarts.length - 1]);
+  const cutoff = new Date(anchor); cutoff.setDate(cutoff.getDate() - rangeSpanDays(rangeMode));
+  return weeksData.filter(w => { const d = parseISO(w.weekStart); return d >= cutoff && d <= anchor; });
+}
+
+function computeTeamDataForRange() {
+  const included = getIncludedWeeks().slice().sort((a, b) => a.weekStart.localeCompare(b.weekStart));
+  const byMember = {};
+  included.forEach(week => {
+    (week.members || []).forEach(m => {
+      if (!byMember[m.name]) {
+        byMember[m.name] = { name: m.name, initials: initialsOf(m.name), role: 'Team Member', _batteries: [], blocker: null, focus: null, action: null, tasks: [] };
+      }
+      const rec = byMember[m.name];
+      if (typeof m.battery === 'number') rec._batteries.push(m.battery);
+      if (m.blocker) rec.blocker = m.blocker;
+      if (m.focus) rec.focus = m.focus;
+      if (m.action) rec.action = m.action;
+      rec.tasks = rec.tasks.concat(m.tasks || []);
+    });
+  });
+  return Object.values(byMember).map(rec => {
+    const avg = rec._batteries.length ? Math.round(rec._batteries.reduce((a, b) => a + b, 0) / rec._batteries.length) : 0;
+    return {
+      name: rec.name, initials: rec.initials, role: rec.role,
+      battery: bucketBattery(avg), blocker: rec.blocker, focus: rec.focus, action: rec.action,
+      tasks: rec.tasks.slice(-10)
+    };
+  });
+}
+
+function renderRangeSidebar() {
+  const el = document.getElementById('rangeSidebar');
+  if (!el) return;
+  const modes = [['week', 'Week'], ['month', 'Month'], ['3month', '3 Month'], ['6month', '6 Month'], ['year', 'Year']];
+  const weekStarts = sortedWeekStarts();
+  const idx = weekStarts.indexOf(anchorWeekStart);
+  const info = currentRangeInfo();
+  const included = getIncludedWeeks();
+  const memberCount = new Set(included.flatMap(w => (w.members || []).map(m => m.name))).size;
+
+  el.innerHTML = `
+    <div class="range-title">TIME RANGE</div>
+    <div class="range-modes">
+      ${modes.map(([id, label]) => `<button class="range-btn ${rangeMode === id ? 'active' : ''}" data-range="${id}">${label}</button>`).join('')}
+    </div>
+    <div class="range-week-nav ${rangeMode === 'week' ? '' : 'disabled'}">
+      <button class="range-nav-btn" data-nav="prev" ${idx <= 0 ? 'disabled' : ''}>&larr;</button>
+      <div class="range-week-label">${info.label}</div>
+      <button class="range-nav-btn" data-nav="next" ${(idx < 0 || idx >= weekStarts.length - 1) ? 'disabled' : ''}>&rarr;</button>
+    </div>
+    ${rangeMode !== 'week' ? `<div class="range-week-label">${info.label}</div>` : ''}
+    <div class="range-meta">${memberCount} member${memberCount === 1 ? '' : 's'} · ${included.length} check-in${included.length === 1 ? '' : 's'}</div>
+    ${weeksData.length === 0
+      ? `<div class="range-empty">No check-ins yet.<br>Add rows in the <a href="${NOTION_DB_URL}" target="_blank" rel="noopener">Notion database</a> to populate this.</div>`
+      : (memberCount === 0 ? `<div class="range-empty">No check-ins logged for this period.</div>` : '')}
+  `;
+}
+
+document.getElementById('rangeSidebar') && document.getElementById('rangeSidebar').addEventListener('click', (e) => {
+  const rb = e.target.closest('.range-btn');
+  if (rb) { rangeMode = rb.dataset.range; refreshAll(); return; }
+  const nb = e.target.closest('.range-nav-btn');
+  if (nb && !nb.disabled) {
+    const weekStarts = sortedWeekStarts();
+    let idx = weekStarts.indexOf(anchorWeekStart);
+    if (nb.dataset.nav === 'prev' && idx > 0) idx--;
+    if (nb.dataset.nav === 'next' && idx >= 0 && idx < weekStarts.length - 1) idx++;
+    anchorWeekStart = weekStarts[idx];
+    refreshAll();
+  }
 });
 
-// Insights bar
-const insights = document.getElementById('insights');
-const avgBattery = Math.round(teamData.reduce((s, m) => s + m.battery, 0) / teamData.length);
-const atRisk = teamData.filter(m => m.battery <= 25).length;
-const blockers = teamData.filter(m => m.blocker).length;
-const highEnergy = teamData.filter(m => m.battery >= 75).length;
+function refreshAll() {
+  teamData = computeTeamDataForRange();
+  renderTeamTab();
+  renderTaskMapTab();
+  renderDistributionTab();
+  renderStatusBar();
+  renderRangeSidebar();
+  const subtitle = document.getElementById('headerSubtitle');
+  if (subtitle) {
+    subtitle.textContent = weeksData.length
+      ? `${teamData.length} member${teamData.length === 1 ? '' : 's'} tracked · ${currentRangeInfo().label}`
+      : `No check-ins yet — add rows in Notion`;
+  }
+}
 
-const cards = [
-  { value: avgBattery + '%', label: 'Team Avg Battery', sub: 'This week', color: avgBattery >= 75 ? '#00e5a0' : avgBattery >= 50 ? '#fbbf24' : '#f87171' },
-  { value: atRisk, label: 'At Risk Members', sub: '≤ 25% battery', color: '#fb923c' },
-  { value: blockers, label: 'Active Blockers', sub: 'Need follow-up', color: '#7dd4fc' },
-  { value: highEnergy, label: 'High Energy', sub: '≥ 75% battery', color: '#00e5a0' },
-  { value: teamData.length, label: 'Team Size', sub: 'Members tracked', color: '#c084fc' },
-];
+/* ===================== TAB SWITCHING ===================== */
 
-cards.forEach(card => {
-  const div = document.createElement('div');
-  div.className = 'insight-card';
-  div.innerHTML = `<div class="insight-value" style="color:${card.color}">${card.value}</div>
-    <div class="insight-label">${card.label}</div>
-    <div class="insight-sub">${card.sub}</div>`;
-  insights.appendChild(div);
+document.getElementById('tabNav').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  const tab = btn.dataset.tab;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+  if (tab === 'team') renderTeamTab();
+  else if (tab === 'taskmap') renderTaskMapTab();
+  else if (tab === 'distribution') renderDistributionTab();
 });
+
+/* ===================== INIT ===================== */
+
+/* ---------- Zoom & Pan ---------- */
+function attachZoomPan(svg, initialBase) {
+  let base = { x: initialBase.x, y: initialBase.y, w: initialBase.w, h: initialBase.h };
+  let vb = { x: base.x, y: base.y, w: base.w, h: base.h };
+  let scale = 1;
+  const minScale = 1, maxScale = 6;
+
+  function apply() {
+    svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h);
+  }
+  function clampPan() {
+    const padX = base.w * 0.15, padY = base.h * 0.15;
+    const minX = base.x - padX, maxX = base.x + base.w + padX - vb.w;
+    const minY = base.y - padY, maxY = base.y + base.h + padY - vb.h;
+    vb.x = Math.min(Math.max(vb.x, Math.min(minX, maxX)), Math.max(minX, maxX));
+    vb.y = Math.min(Math.max(vb.y, Math.min(minY, maxY)), Math.max(minY, maxY));
+  }
+  function zoomAt(clientX, clientY, factor) {
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = (clientX - rect.left) / rect.width;
+    const py = (clientY - rect.top) / rect.height;
+    const newScale = Math.min(maxScale, Math.max(minScale, scale * factor));
+    if (newScale === scale) return;
+    const svgX = vb.x + px * vb.w;
+    const svgY = vb.y + py * vb.h;
+    const newW = base.w / newScale, newH = base.h / newScale;
+    vb.x = svgX - px * newW;
+    vb.y = svgY - py * newH;
+    vb.w = newW; vb.h = newH;
+    scale = newScale;
+    clampPan();
+    apply();
+    svg.style.cursor = scale > 1 ? 'grab' : 'default';
+  }
+  function reset() {
+    vb = { x: base.x, y: base.y, w: base.w, h: base.h };
+    scale = 1;
+    apply();
+    svg.style.cursor = 'default';
+  }
+
+  svg.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+    zoomAt(e.clientX, e.clientY, factor);
+  }, { passive: false });
+
+  let dragging = false, moved = false, startX = 0, startY = 0, startVB = null;
+  svg.addEventListener('pointerdown', function (e) {
+    if (scale <= 1) return;
+    dragging = true; moved = false;
+    startX = e.clientX; startY = e.clientY;
+    startVB = { x: vb.x, y: vb.y };
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    const rect = svg.getBoundingClientRect();
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (!moved && Math.hypot(dx, dy) < 4) return;
+    moved = true;
+    svg.style.cursor = 'grabbing';
+    vb.x = startVB.x - (dx / rect.width) * vb.w;
+    vb.y = startVB.y - (dy / rect.height) * vb.h;
+    clampPan();
+    apply();
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    svg.style.cursor = scale > 1 ? 'grab' : 'default';
+  }
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointerleave', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+
+  return {
+    zoomIn: function () { const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.35); },
+    zoomOut: function () { const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.35); },
+    reset: reset,
+    updateBase: function (newBase) {
+      base = { x: newBase.x, y: newBase.y, w: newBase.w, h: newBase.h };
+      vb = { x: base.x, y: base.y, w: base.w, h: base.h };
+      scale = 1;
+      apply();
+      svg.style.cursor = 'default';
+    }
+  };
+}
+
+let zoomControllers = {};
+function initZoomControls() {
+  zoomControllers = {
+    svgTeam: attachZoomPan(document.getElementById('svgTeam'), { x: 0, y: 0, w: 1200, h: 700 }),
+    svgTaskMap: attachZoomPan(document.getElementById('svgTaskMap'), { x: 0, y: 0, w: 1200, h: 700 }),
+    svgDistribution: attachZoomPan(document.getElementById('svgDistribution'), { x: 0, y: 0, w: 1200, h: 700 })
+  };
+
+  document.querySelectorAll('.zoom-controls').forEach(function (ctrl) {
+    const target = ctrl.getAttribute('data-zoom-target');
+    const controller = zoomControllers[target];
+    if (!controller) return;
+    ctrl.querySelectorAll('.zoom-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const action = btn.getAttribute('data-action');
+        if (action === 'in') controller.zoomIn();
+        else if (action === 'out') controller.zoomOut();
+        else controller.reset();
+      });
+    });
+  });
+}
+
+fetch('data/weekly.json').then(r => r.ok ? r.json() : { weeks: [] }).then(data => {
+  weeksData = (data.weeks || []).slice().sort((a, b) => a.weekStart.localeCompare(b.weekStart));
+  anchorWeekStart = weeksData.length ? weeksData[weeksData.length - 1].weekStart : new Date().toISOString().slice(0, 10);
+  initZoomControls();
+  refreshAll();
+}).catch(() => {
+  weeksData = [];
+  anchorWeekStart = new Date().toISOString().slice(0, 10);
+  initZoomControls();
+  refreshAll();
+});
+
+window.addEventListener('resize', debounce(function () {
+  const activePanel = document.querySelector('.tab-panel.active');
+  if (!activePanel) return;
+  if (activePanel.id === 'tab-team') renderTeamTab();
+  else if (activePanel.id === 'tab-taskmap') renderTaskMapTab();
+  else if (activePanel.id === 'tab-distribution') renderDistributionTab();
+}, 200));
 </script>
 </body>
 </html>
