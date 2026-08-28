@@ -7,7 +7,7 @@
       "weekStart": "2026-06-01",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Traces work — slow due to dev/process gaps",
@@ -35,7 +35,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Chat notifications rebuild",
@@ -63,7 +63,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": null,
@@ -85,7 +85,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Backlog grooming took longer than expected",
@@ -112,7 +112,7 @@
       "weekStart": "2026-06-08",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Procedural steps in development",
@@ -140,7 +140,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Scope kept shifting mid-sprint",
@@ -168,7 +168,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Migrating the design system to new tokens",
@@ -202,7 +202,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Traces work — slow due to dev/process gaps",
@@ -229,7 +229,7 @@
       "weekStart": "2026-06-15",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Everybody talks to AI now — a little overwhelming to keep up",
@@ -251,7 +251,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": null,
@@ -267,7 +267,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": null,
@@ -289,7 +289,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Comment component overhaul",
@@ -322,7 +322,7 @@
       "weekStart": "2026-06-22",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Unclear specs from stakeholders",
@@ -344,7 +344,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Debugging a tricky edge case in the drill visualization",
@@ -366,7 +366,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Comment component overhaul",
@@ -388,7 +388,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Backlog grooming took longer than expected",
@@ -415,7 +415,7 @@
       "weekStart": "2026-06-29",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Mission control drilling rework",
@@ -443,7 +443,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Migrating the design system to new tokens",
@@ -465,7 +465,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 100,
           "status": "100% - Full",
           "blocker": "Onboarding flow redesign",
@@ -493,7 +493,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Chat notifications rebuild",
@@ -526,7 +526,7 @@
       "weekStart": "2026-07-06",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Traces work — slow due to dev/process gaps",
@@ -548,7 +548,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": null,
@@ -570,7 +570,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 100,
           "status": "100% - Full",
           "blocker": "Procedural steps in development",
@@ -592,7 +592,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Everybody talks to AI now — a little overwhelming to keep up",
@@ -613,7 +613,7 @@
       "weekStart": "2026-07-13",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Everybody talks to AI now — a little overwhelming to keep up",
@@ -635,7 +635,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Too many context switches between projects",
@@ -657,7 +657,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 100,
           "status": "100% - Full",
           "blocker": null,
@@ -679,7 +679,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Onboarding flow redesign",
@@ -706,7 +706,7 @@
       "weekStart": "2026-07-20",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Mission control drilling rework",
@@ -734,7 +734,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": null,
@@ -756,7 +756,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 100,
           "status": "100% - Full",
           "blocker": "Procedural steps in development",
@@ -784,7 +784,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Onboarding flow redesign",
@@ -811,7 +811,7 @@
       "weekStart": "2026-07-27",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Traces work — slow due to dev/process gaps",
@@ -833,7 +833,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Cross-functional AI rollout coordination",
@@ -861,7 +861,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 100,
           "status": "100% - Full",
           "blocker": null,
@@ -877,7 +877,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Onboarding flow redesign",
@@ -904,7 +904,7 @@
       "weekStart": "2026-08-03",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Unclear specs from stakeholders",
@@ -926,7 +926,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": null,
@@ -942,7 +942,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 100,
           "status": "100% - Full",
           "blocker": "Scope kept shifting mid-sprint",
@@ -970,7 +970,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Too many context switches between projects",
@@ -991,7 +991,7 @@
       "weekStart": "2026-08-10",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Migrating the design system to new tokens",
@@ -1013,7 +1013,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 50,
           "status": "50% - Okay",
           "blocker": "Procedural steps in development",
@@ -1041,7 +1041,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 100,
           "status": "100% - Full",
           "blocker": "Cross-functional AI rollout coordination",
@@ -1075,7 +1075,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Cross-functional AI rollout coordination",
@@ -1102,7 +1102,7 @@
       "weekStart": "2026-08-17",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Cross-functional AI rollout coordination",
@@ -1124,7 +1124,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Review cycles piling up",
@@ -1146,7 +1146,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 100,
           "status": "100% - Full",
           "blocker": "Quarterly roadmap planning",
@@ -1180,7 +1180,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Cross-functional AI rollout coordination",
@@ -1207,7 +1207,7 @@
       "weekStart": "2026-08-24",
       "members": [
         {
-          "name": "Lora",
+          "name": "Nadia",
           "battery": 25,
           "status": "25% - Low",
           "blocker": "Debugging a tricky edge case in the drill visualization",
@@ -1223,7 +1223,7 @@
           ]
         },
         {
-          "name": "Maryna",
+          "name": "Theo",
           "battery": 75,
           "status": "75% - Running Well",
           "blocker": "Migrating the design system to new tokens",
@@ -1251,7 +1251,7 @@
           ]
         },
         {
-          "name": "Bogdana",
+          "name": "Priya",
           "battery": 100,
           "status": "100% - Full",
           "blocker": "Chat notifications rebuild",
@@ -1279,7 +1279,7 @@
           ]
         },
         {
-          "name": "Alisha",
+          "name": "Marcus",
           "battery": 0,
           "status": "0% - Empty",
           "blocker": "Scope kept shifting mid-sprint",

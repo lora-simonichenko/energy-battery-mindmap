@@ -1460,7 +1460,18 @@ function initZoomControls() {
   });
 }
 
-fetch('data/weekly.json').then(r => r.ok ? r.json() : { weeks: [] }).then(data => {
+function loadWeeklyData() {
+  // Prefer the live Notion-backed API (available once deployed on Vercel with
+  // NOTION_TOKEN configured). Falls back to the static snapshot in
+  // data/weekly.json when the API isn't available (e.g. local preview, or the
+  // API not yet configured) so the app still renders something useful.
+  return fetch('/api/weekly').then(r => {
+    if (!r.ok) throw new Error('api/weekly unavailable: ' + r.status);
+    return r.json();
+  }).catch(() => fetch('data/weekly.json').then(r => r.ok ? r.json() : { weeks: [] }));
+}
+
+loadWeeklyData().then(data => {
   weeksData = (data.weeks || []).slice().sort((a, b) => a.weekStart.localeCompare(b.weekStart));
   anchorWeekStart = weeksData.length ? weeksData[weeksData.length - 1].weekStart : new Date().toISOString().slice(0, 10);
   initZoomControls();

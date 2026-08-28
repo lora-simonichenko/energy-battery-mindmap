@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Individual Energy Maps — Design Team</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface-hi: #1c1c22;
+    --border: #2a2a32;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --c100: #00e5a0;
+    --c75: #7dd4fc;
+    --c50: #fbbf24;
+    --c25: #fb923c;
+    --c0: #f87171;
+    --center: #c084fc;
+    --drain: #fb7185;
+    --energize: #7c9dfc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 2rem 3rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  header .subtitle {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  nav.view-switch {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav.view-switch a {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    font-weight: 500;
+  }
+
+  nav.view-switch a:hover { color: var(--text); }
+
+  nav.view-switch a.active {
+    color: var(--center);
+    border-bottom-color: var(--center);
+  }
+
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.8rem 3rem;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* --- Avatar strip --- */
+  .strip {
+    display: flex;
+    overflow-x: auto;
+    padding: 0.5rem 1rem;
+  }
+
+  .member-card {
+    flex: 0 0 auto;
+    width: 148px;
+    padding: 1.4rem 1rem 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .member-card:hover {
+    background: var(--surface);
+  }
+
+  .member-card.active {
+    background: var(--surface);
+    border-bottom-color: var(--level-color, var(--center));
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin: 0 auto 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    background: color-mix(in srgb, var(--level-color, var(--center)) 22%, var(--surface));
+    border: 1.5px solid var(--level-color, var(--center));
+    color: var(--level-color, var(--center));
+  }
+
+  .member-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+
+  .member-role {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .member-battery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--level-color, var(--text));
+  }
+
+  .batt-icon { display: inline-flex; }
+  .batt-icon rect.shell { fill: none; stroke: currentColor; stroke-width: 1.3; }
+  .batt-icon rect.cap { fill: currentColor; }
+  .batt-icon rect.fill { fill: currentColor; }
+
+  /* --- Detail panel --- */
+  .detail-panel {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.6rem 3rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .detail-id {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 220px;
+  }
+
+  .detail-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    background: color-mix(in srgb, var(--level-color, var(--center)) 22%, var(--surface));
+    border: 2px solid var(--level-color, var(--center));
+    color: var(--level-color, var(--center));
+    flex-shrink: 0;
+  }
+
+  .detail-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+  }
+
+  .detail-role {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+
+  .detail-battery {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .detail-battery-pct {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--level-color, var(--text));
+  }
+
+  .stat-block {
+    text-align: center;
+    min-width: 70px;
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .stat-value.drains { color: var(--drain); }
+  .stat-value.energizers { color: var(--energize); }
+
+  .stat-label {
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.3rem;
+  }
+
+  .highlight-block {
+    text-align: center;
+    min-width: 150px;
+  }
+
+  .highlight-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  .highlight-value.drain { color: var(--drain); }
+  .highlight-value.energize { color: var(--energize); }
+
+  .highlight-label {
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.3rem;
+  }
+
+  /* --- Detail body: lists + note --- */
+  .detail-body {
+    padding: 1.6rem 3rem 0.4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  @media (max-width: 720px) {
+    .detail-body { grid-template-columns: 1fr; }
+  }
+
+  .list-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 0.6rem;
+  }
+
+  .list-card.drain h3 { color: var(--drain); }
+  .list-card.energize h3 { color: var(--energize); }
+
+  .list-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .list-card li {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .list-card.empty {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .action-note {
+    margin: 1.4rem 3rem 0;
+    padding: 0.9rem 1.1rem;
+    background: var(--surface);
+    border-left: 3px solid var(--level-color, var(--center));
+    border-radius: 0 8px 8px 0;
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+
+  .action-note strong {
+    font-family: 'Syne', sans-serif;
+    color: var(--level-color, var(--center));
+  }
+
+  /* --- Insights bar (team summary) --- */
+  .insight-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    border-top: 1px solid var(--border);
+    margin-top: 1.8rem;
+  }
+
+  .insight-card {
+    padding: 1.2rem 1.5rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .insight-card:last-child { border-right: none; }
+
+  .insight-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .insight-label {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>Individual Energy Maps</h1>
+    <span class="subtitle">UX Team · Feb 2026</span>
+  </div>
+  <nav class="view-switch">
+    <a href="index.html">Team Mindmap</a>
+    <a href="individual-energy-maps.html" class="active">Individual Maps</a>
+  </nav>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c100)"></div> 100% Fully Charged</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c75)"></div> 75% Running Well</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c50)"></div> 50% Half Empty</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c25)"></div> 25% Running Low</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c0)"></div> 0% Drained</div>
+</div>
+
+<div class="strip" id="strip"></div>
+
+<div class="detail-panel" id="detailPanel"></div>
+<div class="detail-body" id="detailBody"></div>
+<div class="action-note" id="actionNote"></div>
+
+<div class="insight-bar" id="insights"></div>
+
+<script>
+const levelColor = { 100: 'var(--c100)', 75: 'var(--c75)', 50: 'var(--c50)', 25: 'var(--c25)', 0: 'var(--c0)' };
+
+const teamData = [
+  {
+    name: "Sara K.", initials: "SK", role: "Lead Designer", battery: 75,
+    drains: ["Review loops with stakeholders", "Waiting on product specs"],
+    energizers: ["Design strategy sessions", "Mentoring junior designers", "Design system work", "Cross-team workshops"],
+    biggestDrain: "Review Loops", topEnergizer: "Design Strategy",
+    action: "Clarify priorities with PM"
+  },
+  {
+    name: "Mia R.", initials: "MR", role: "UX Researcher", battery: 100,
+    drains: ["Slow recruiting turnaround"],
+    energizers: ["User interviews", "Synthesizing findings", "Sharing insights with the team", "Field studies", "Usability testing"],
+    biggestDrain: "Recruiting Delays", topEnergizer: "User Interviews",
+    action: "Share findings in Friday sync"
+  },
+  {
+    name: "Jake T.", initials: "JT", role: "UI Designer", battery: 25,
+    drains: ["Too many review cycles", "Context-switching across projects", "Unclear feedback", "Last-minute scope changes"],
+    energizers: ["Mobile flow design"],
+    biggestDrain: "Review Cycles", topEnergizer: "Mobile Flows",
+    action: "Reduce review loops — discuss process"
+  },
+  {
+    name: "Priya S.", initials: "PS", role: "Product Designer", battery: 50,
+    drains: ["Unclear success metrics", "Competing stakeholder asks", "Scope ambiguity"],
+    energizers: ["Onboarding redesign", "Data-informed iteration", "Collaborating with analytics"],
+    biggestDrain: "Unclear Metrics", topEnergizer: "Onboarding Redesign",
+    action: "Align with analytics team"
+  },
+  {
+    name: "Leo N.", initials: "LN", role: "Interaction Designer", battery: 75,
+    drains: ["Context switching between projects", "Tooling friction"],
+    energizers: ["Prototyping", "Motion exploration", "Pairing with engineers", "Rapid iteration"],
+    biggestDrain: "Context Switching", topEnergizer: "Prototyping",
+    action: "Explore motion library"
+  },
+  {
+    name: "Chen W.", initials: "CW", role: "UX Writer", battery: 0,
+    drains: ["Overloaded across too many projects", "No dedicated content time", "Constant priority shifts", "Lack of coverage", "Burnout"],
+    energizers: [],
+    biggestDrain: "Overload / Burnout", topEnergizer: "—",
+    action: "Urgent: reduce workload, 1:1 today"
+  },
+  {
+    name: "Ava M.", initials: "AM", role: "Design Ops", battery: 50,
+    drains: ["Tool access issues", "Manual reporting", "Vendor delays"],
+    energizers: ["Process documentation", "Onboarding new hires", "Streamlining workflows"],
+    biggestDrain: "Tool Access Issues", topEnergizer: "Process Docs",
+    action: "Escalate IT request"
+  },
+  {
+    name: "Tom B.", initials: "TB", role: "Visual Designer", battery: 100,
+    drains: ["Slow approval turnaround"],
+    energizers: ["Brand refresh", "Illustration", "Art direction", "Mentoring", "Exploratory concepting"],
+    biggestDrain: "Approval Delays", topEnergizer: "Brand Refresh",
+    action: "Potential mentor for team"
+  },
+];
+
+function batteryIcon(pct, color, size=16) {
+  const w = size, h = size * 0.5, capW = size * 0.12;
+  const innerW = w - 3;
+  const fillW = Math.max(0, (innerW - 2) * (pct / 100));
+  return `<svg class="batt-icon" width="${w + capW}" height="${h}" viewBox="0 0 ${w + capW} ${h}" style="color:${color}">
+    <rect class="shell" x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="2"></rect>
+    <rect class="cap" x="${w}" y="${h * 0.28}" width="${capW}" height="${h * 0.44}" rx="1"></rect>
+    <rect class="fill" x="2" y="2" width="${fillW}" height="${h - 4}" rx="1"></rect>
+  </svg>`;
+}
+
+const strip = document.getElementById('strip');
+const detailPanel = document.getElementById('detailPanel');
+const detailBody = document.getElementById('detailBody');
+const actionNote = document.getElementById('actionNote');
+
+function renderStrip(selectedIdx) {
+  strip.innerHTML = '';
+  teamData.forEach((m, i) => {
+    const color = levelColor[m.battery];
+    const card = document.createElement('div');
+    card.className = 'member-card' + (i === selectedIdx ? ' active' : '');
+    card.style.setProperty('--level-color', color);
+    card.innerHTML = `
+      <div class="avatar">${m.initials}</div>
+      <div class="member-name">${m.name}</div>
+      <div class="member-role">${m.role}</div>
+      <div class="member-battery">${m.battery}% ${batteryIcon(m.battery, color)}</div>
+    `;
+    card.addEventListener('click', () => selectMember(i));
+    strip.appendChild(card);
+  });
+}
+
+function listOrEmpty(items, cls, emptyText) {
+  if (!items.length) return `<div class="list-card ${cls} empty">${emptyText}</div>`;
+  return `<ul>${items.map(t => `<li>${t}</li>`).join('')}</ul>`;
+}
+
+function selectMember(i) {
+  const m = teamData[i];
+  const color = levelColor[m.battery];
+
+  renderStrip(i);
+
+  detailPanel.style.setProperty('--level-color', color);
+  detailPanel.innerHTML = `
+    <div class="detail-id">
+      <div class="detail-avatar">${m.initials}</div>
+      <div>
+        <div class="detail-name">${m.name}</div>
+        <div class="detail-role">${m.role}</div>
+      </div>
+    </div>
+    <div class="detail-battery">
+      ${batteryIcon(m.battery, color, 26)}
+      <span class="detail-battery-pct">${m.battery}%</span>
+    </div>
+    <div class="stat-block">
+      <div class="stat-value drains">${m.drains.length}</div>
+      <div class="stat-label">Drains</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-value energizers">${m.energizers.length}</div>
+      <div class="stat-label">Energizers</div>
+    </div>
+    <div class="highlight-block">
+      <div class="highlight-value drain">${m.biggestDrain}</div>
+      <div class="highlight-label">Biggest Drain</div>
+    </div>
+    <div class="highlight-block">
+      <div class="highlight-value energize">${m.topEnergizer}</div>
+      <div class="highlight-label">Top Energizer</div>
+    </div>
+  `;
+
+  detailBody.innerHTML = `
+    <div class="list-card drain">
+      <h3>What's draining ${m.name.split(' ')[0]}</h3>
+      ${listOrEmpty(m.drains, 'drain', 'No drains reported.')}
+    </div>
+    <div class="list-card energize">
+      <h3>What's energizing ${m.name.split(' ')[0]}</h3>
+      ${listOrEmpty(m.energizers, 'energize', 'No energizers reported.')}
+    </div>
+  `;
+
+  actionNote.style.setProperty('--level-color', color);
+  actionNote.innerHTML = `<strong>Next step:</strong> ${m.action}`;
+}
+
+renderStrip(0);
+selectMember(0);
+
+// Insights bar
+const insights = document.getElementById('insights');
+const avgBattery = Math.round(teamData.reduce((s, m) => s + m.battery, 0) / teamData.length);
+const atRisk = teamData.filter(m => m.battery <= 25).length;
+const totalDrains = teamData.reduce((s, m) => s + m.drains.length, 0);
+const totalEnergizers = teamData.reduce((s, m) => s + m.energizers.length, 0);
+
+const cards = [
+  { value: avgBattery + '%', label: 'Team Avg Battery', color: avgBattery >= 75 ? '#00e5a0' : avgBattery >= 50 ? '#fbbf24' : '#f87171' },
+  { value: atRisk, label: 'At Risk Members (≤25%)', color: '#fb923c' },
+  { value: totalDrains, label: 'Total Drains Logged', color: 'var(--drain)' },
+  { value: totalEnergizers, label: 'Total Energizers Logged', color: 'var(--energize)' },
+  { value: teamData.length, label: 'Team Size', color: '#c084fc' },
+];
+
+cards.forEach(card => {
+  const div = document.createElement('div');
+  div.className = 'insight-card';
+  div.innerHTML = `<div class="insight-value" style="color:${card.color}">${card.value}</div>
+    <div class="insight-label">${card.label}</div>`;
+  insights.appendChild(div);
+});
+</script>
+</body>
+</html>
