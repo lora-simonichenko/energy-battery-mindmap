@@ -1,5 +1,1300 @@
 {
   "generatedAt": "2026-08-28T00:00:00Z",
   "notionDatabase": "https://app.notion.com/p/6a3f88d1e1bb4571a9275de230c3b8bf",
-  "weeks": []
+  "note": "Sample data for the trailing 3 months, generated for preview purposes. Replace with real weekly check-ins from the Notion database.",
+  "weeks": [
+    {
+      "weekStart": "2026-06-01",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Traces work — slow due to dev/process gaps",
+          "focus": "Standing sync meetings",
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Traces work — slow due to dev/process gaps"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Great pairing session with engineering"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Team retro led to a genuinely useful process change"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Chat notifications rebuild",
+          "focus": null,
+          "action": "Get clearer specs before sprint start",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 3,
+              "detail": "Too many context switches between projects"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Chat notifications rebuild"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Mentoring a teammate through a tricky problem"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": null,
+          "focus": null,
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Chat notifications launched without issues"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Cross-team workshop on the roadmap"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Backlog grooming took longer than expected",
+          "focus": null,
+          "action": "Rotate who owns the AI tool triage",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Backlog grooming took longer than expected"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Positive user feedback on new flow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-06-08",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Procedural steps in development",
+          "focus": "Backlog triage",
+          "action": "Keep momentum — no changes needed",
+          "tasks": [
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Procedural steps in development"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Comment component praised in review"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Cross-team workshop on the roadmap"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Scope kept shifting mid-sprint",
+          "focus": "Standing sync meetings",
+          "action": "Tighten the review loop so cycles move faster",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 1,
+              "detail": "Scope kept shifting mid-sprint"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Positive user feedback on new flow"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 3,
+              "detail": "New AI tooling opened up faster iteration"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Migrating the design system to new tokens",
+          "focus": "Backlog triage",
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Waiting on engineering handoff"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Migrating the design system to new tokens"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Design system inputs came together well"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Exploring a new interaction pattern for the drill map"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Traces work — slow due to dev/process gaps",
+          "focus": null,
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 3,
+              "detail": "Traces work — slow due to dev/process gaps"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Design system inputs came together well"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-06-15",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Everybody talks to AI now — a little overwhelming to keep up",
+          "focus": null,
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Everybody talks to AI now — a little overwhelming to keep up"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Mentoring a teammate through a tricky problem"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": null,
+          "focus": "Routine QA passes",
+          "action": "Get clearer specs before sprint start",
+          "tasks": [
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Clean, focused solo work block"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": null,
+          "focus": "Documentation updates",
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Comment component praised in review"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Exploring a new interaction pattern for the drill map"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Comment component overhaul",
+          "focus": "Standing sync meetings",
+          "action": "Keep momentum — no changes needed",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Waiting on engineering handoff"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Comment component overhaul"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Positive user feedback on new flow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-06-22",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Unclear specs from stakeholders",
+          "focus": null,
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Unclear specs from stakeholders"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Comment component praised in review"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Debugging a tricky edge case in the drill visualization",
+          "focus": null,
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Debugging a tricky edge case in the drill visualization"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Mentoring a teammate through a tricky problem"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Comment component overhaul",
+          "focus": "Standing sync meetings",
+          "action": "Keep momentum — no changes needed",
+          "tasks": [
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Comment component overhaul"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Comment component praised in review"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Backlog grooming took longer than expected",
+          "focus": "Documentation updates",
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Backlog grooming took longer than expected"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "AI task from Ryan — smooth handoff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-06-29",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Mission control drilling rework",
+          "focus": "Backlog triage",
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 3,
+              "detail": "Backlog grooming took longer than expected"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Mission control drilling rework"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Design system inputs came together well"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Migrating the design system to new tokens",
+          "focus": null,
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Migrating the design system to new tokens"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "AI task from Ryan — smooth handoff"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 100,
+          "status": "100% - Full",
+          "blocker": "Onboarding flow redesign",
+          "focus": "Standing sync meetings",
+          "action": "Keep momentum — no changes needed",
+          "tasks": [
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Onboarding flow redesign"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Comment component praised in review"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 2,
+              "detail": "New AI tooling opened up faster iteration"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Chat notifications rebuild",
+          "focus": "Backlog triage",
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Waiting on engineering handoff"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Chat notifications rebuild"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Mentoring a teammate through a tricky problem"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-07-06",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Traces work — slow due to dev/process gaps",
+          "focus": null,
+          "action": "Rotate who owns the AI tool triage",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Traces work — slow due to dev/process gaps"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "AI task from Ryan — smooth handoff"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": null,
+          "focus": null,
+          "action": "Get clearer specs before sprint start",
+          "tasks": [
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Design system inputs came together well"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Cross-team workshop on the roadmap"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 100,
+          "status": "100% - Full",
+          "blocker": "Procedural steps in development",
+          "focus": "Standing sync meetings",
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Procedural steps in development"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Comment component praised in review"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Everybody talks to AI now — a little overwhelming to keep up",
+          "focus": "Documentation updates",
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Everybody talks to AI now — a little overwhelming to keep up"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-07-13",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Everybody talks to AI now — a little overwhelming to keep up",
+          "focus": "Routine QA passes",
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Everybody talks to AI now — a little overwhelming to keep up"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Design system inputs came together well"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Too many context switches between projects",
+          "focus": "Standing sync meetings",
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Too many context switches between projects"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "AI task from Ryan — smooth handoff"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 100,
+          "status": "100% - Full",
+          "blocker": null,
+          "focus": "Routine QA passes",
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Design system inputs came together well"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Cross-team workshop on the roadmap"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Onboarding flow redesign",
+          "focus": "Standing sync meetings",
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Late-week fire drill from a production bug"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 3,
+              "detail": "Onboarding flow redesign"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-07-20",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Mission control drilling rework",
+          "focus": "Routine QA passes",
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Scope kept shifting mid-sprint"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Mission control drilling rework"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Comment component praised in review"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": null,
+          "focus": "Routine QA passes",
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Mentoring a teammate through a tricky problem"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 2,
+              "detail": "New AI tooling opened up faster iteration"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 100,
+          "status": "100% - Full",
+          "blocker": "Procedural steps in development",
+          "focus": "Standing sync meetings",
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 1,
+              "detail": "Unclear specs from stakeholders"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Procedural steps in development"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Positive user feedback on new flow"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Onboarding flow redesign",
+          "focus": null,
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Too many context switches between projects"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Onboarding flow redesign"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-07-27",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Traces work — slow due to dev/process gaps",
+          "focus": null,
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 3,
+              "detail": "Traces work — slow due to dev/process gaps"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Positive user feedback on new flow"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Cross-functional AI rollout coordination",
+          "focus": "Standing sync meetings",
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 3,
+              "detail": "Cross-functional AI rollout coordination"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "AI task from Ryan — smooth handoff"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 4,
+              "detail": "New AI tooling opened up faster iteration"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 100,
+          "status": "100% - Full",
+          "blocker": null,
+          "focus": "Standing sync meetings",
+          "action": "Tighten the review loop so cycles move faster",
+          "tasks": [
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Great pairing session with engineering"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Onboarding flow redesign",
+          "focus": "Backlog triage",
+          "action": "Rotate who owns the AI tool triage",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Traces work — slow due to dev/process gaps"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Onboarding flow redesign"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-08-03",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Unclear specs from stakeholders",
+          "focus": "Backlog triage",
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Unclear specs from stakeholders"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Drilling mission control shipped smoothly"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": null,
+          "focus": "Documentation updates",
+          "action": "Rotate who owns the AI tool triage",
+          "tasks": [
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "AI task from Ryan — smooth handoff"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 100,
+          "status": "100% - Full",
+          "blocker": "Scope kept shifting mid-sprint",
+          "focus": null,
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Scope kept shifting mid-sprint"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Positive user feedback on new flow"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Brainstorm session sparked a fresh direction"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Too many context switches between projects",
+          "focus": "Routine QA passes",
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Too many context switches between projects"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-08-10",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Migrating the design system to new tokens",
+          "focus": null,
+          "action": "Rotate who owns the AI tool triage",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Waiting on engineering handoff"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Migrating the design system to new tokens"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 50,
+          "status": "50% - Okay",
+          "blocker": "Procedural steps in development",
+          "focus": null,
+          "action": "Keep momentum — no changes needed",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Unclear specs from stakeholders"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Procedural steps in development"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Clean, focused solo work block"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 100,
+          "status": "100% - Full",
+          "blocker": "Cross-functional AI rollout coordination",
+          "focus": "Documentation updates",
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Everybody talks to AI now — a little overwhelming to keep up"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Cross-functional AI rollout coordination"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 3,
+              "detail": "Positive user feedback on new flow"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Team retro led to a genuinely useful process change"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Cross-functional AI rollout coordination",
+          "focus": null,
+          "action": "Get clearer specs before sprint start",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Traces work — slow due to dev/process gaps"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Cross-functional AI rollout coordination"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-08-17",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Cross-functional AI rollout coordination",
+          "focus": "Standing sync meetings",
+          "action": "Protect a no-meeting block for deep work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Traces work — slow due to dev/process gaps"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Cross-functional AI rollout coordination"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Review cycles piling up",
+          "focus": null,
+          "action": "Tighten the review loop so cycles move faster",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Review cycles piling up"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Great pairing session with engineering"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 100,
+          "status": "100% - Full",
+          "blocker": "Quarterly roadmap planning",
+          "focus": "Routine QA passes",
+          "action": "Tighten the review loop so cycles move faster",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Traces work — slow due to dev/process gaps"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Quarterly roadmap planning"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Design system inputs came together well"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Exploring a new interaction pattern for the drill map"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Cross-functional AI rollout coordination",
+          "focus": null,
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Traces work — slow due to dev/process gaps"
+            },
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Cross-functional AI rollout coordination"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-08-24",
+      "members": [
+        {
+          "name": "Lora",
+          "battery": 25,
+          "status": "25% - Low",
+          "blocker": "Debugging a tricky edge case in the drill visualization",
+          "focus": null,
+          "action": "Set boundaries on after-hours pings",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Debugging a tricky edge case in the drill visualization"
+            }
+          ]
+        },
+        {
+          "name": "Maryna",
+          "battery": 75,
+          "status": "75% - Running Well",
+          "blocker": "Migrating the design system to new tokens",
+          "focus": "Backlog triage",
+          "action": "Tighten the review loop so cycles move faster",
+          "tasks": [
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 2,
+              "detail": "Migrating the design system to new tokens"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Design system inputs came together well"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 4,
+              "detail": "New AI tooling opened up faster iteration"
+            }
+          ]
+        },
+        {
+          "name": "Bogdana",
+          "battery": 100,
+          "status": "100% - Full",
+          "blocker": "Chat notifications rebuild",
+          "focus": null,
+          "action": "Tighten the review loop so cycles move faster",
+          "tasks": [
+            {
+              "name": "Heavy Projects",
+              "type": "drain",
+              "impact": 3,
+              "detail": "Chat notifications rebuild"
+            },
+            {
+              "name": "Energy Bringers",
+              "type": "energize",
+              "impact": 2,
+              "detail": "Clean, focused solo work block"
+            },
+            {
+              "name": "Inspiring Work",
+              "type": "energize",
+              "impact": 4,
+              "detail": "Team retro led to a genuinely useful process change"
+            }
+          ]
+        },
+        {
+          "name": "Alisha",
+          "battery": 0,
+          "status": "0% - Empty",
+          "blocker": "Scope kept shifting mid-sprint",
+          "focus": null,
+          "action": "Pair more on the heavy migration work",
+          "tasks": [
+            {
+              "name": "Energy Drains",
+              "type": "drain",
+              "impact": 4,
+              "detail": "Scope kept shifting mid-sprint"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
